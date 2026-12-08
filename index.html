@@ -1,0 +1,3059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="terracotta">
+<title>The Map Was Always There — ʿIlm al-Nafs Study Guide &amp; Concept Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* Page and surfaces (Terracotta) */
+  --background: #f9f3eb;
+  --surface-container-low: #f3e9dc;
+  --surface-container: #ede0d0;
+  --surface-container-high: #e4d4c0;
+
+  /* Ink */
+  --on-surface: #261b15;
+  --on-surface-variant: #57483f;
+
+  /* Borders & Hairlines */
+  --outline: #9e8a78;
+  --outline-variant: #dfd0be;
+  --primary-border: #c98a6b;
+  --tertiary-border: #b5d6c9;
+  --secondary-btn-border: #c4b29e;
+  --warning-border: #d9be8b;
+
+  /* Accents */
+  --primary: #b84a24;
+  --on-primary: #ffffff;
+  --primary-container: #f7ebe0;
+  --on-primary-container: #7d2e12;
+  --secondary: #8f6524;
+  --secondary-container: #f5ebd6;
+  --on-secondary-container: #5c3f11;
+  --tertiary: #1d6356;
+  --tertiary-container: #e1efe9;
+  --on-tertiary-container: #13473d;
+  --error: #b82929;
+  --on-error: #ffffff;
+  --error-container: #fae5e5;
+  --on-error-container: #7a1919;
+
+  /* Semantic & Focus */
+  --positive: #1d6356;
+  --warning: #8f6524;
+  --focus: #b84a24;
+
+  /* Data series */
+  --data-1: #b84a24;
+  --data-2: #1d6356;
+  --data-3: #b5893e;
+  --data-4: #8c3838;
+  --data-context: #a39384;
+
+  /* Fonts */
+  --font-headline: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic: 'Noto Naskh Arabic', serif;
+
+  /* Shape */
+  --rounded: 0.375rem;
+  --rounded-lg: 0.75rem;
+  --rounded-arch: 28px 28px 6px 6px;
+  --rounded-full: 9999px;
+
+  /* Effects */
+  --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+  --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+  --popover-shadow: 0 12px 34px rgb(38 27 21 / 0.14);
+  --warm-hairline: 1px solid var(--outline-variant);
+  --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+  /* Type scale (Narrative, stepped for Cormorant Garamond) */
+  --display-size: clamp(2.35rem, 1.45rem + 3.8vw, 4.15rem);
+  --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+  --subhead-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+  display: grid;
+  gap: var(--space-2xl);
+}
+.page-shell * { min-width: 0; }
+
+/* Typography & Editorial Voice */
+.kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.kicker-meta {
+  color: var(--secondary);
+}
+
+.hero-block {
+  padding-top: var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+}
+.hero-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  margin: 0;
+  max-width: 18ch;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--primary);
+}
+.hero-lede {
+  font-size: clamp(1.06rem, 1rem + 0.35vw, 1.22rem);
+  color: var(--on-surface-variant);
+  max-width: 66ch;
+  margin: 0;
+}
+
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-block: var(--space-xs);
+  color: var(--secondary);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--brass-gradient);
+}
+
+.section-header {
+  display: grid;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+.section-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--on-surface);
+}
+.section-title em {
+  font-style: italic;
+  color: var(--primary);
+}
+.section-intro {
+  color: var(--on-surface-variant);
+  max-width: 68ch;
+  margin: 0;
+}
+
+.arabic-script {
+  font-family: var(--font-arabic);
+  font-weight: 600;
+  direction: rtl;
+  unicode-bidi: isolate;
+  color: var(--tertiary);
+  font-size: 1.15em;
+}
+
+/* Jump Nav & Utility Controls */
+.utility-panel {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  gap: var(--space-md);
+}
+.nav-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.jump-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--background);
+  border: var(--warm-hairline);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.jump-link:hover {
+  background: var(--primary-container);
+  border-color: var(--primary-border);
+  color: var(--on-primary-container);
+}
+.view-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-lg);
+  border-radius: var(--rounded-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--secondary-btn-border);
+  background: transparent;
+  color: var(--on-surface);
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn-pill:hover {
+  background: var(--surface-container);
+}
+.btn-pill:active {
+  transform: translateY(1px);
+}
+.btn-pill.is-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.btn-pill.is-primary:hover {
+  background: var(--on-primary-container);
+  border-color: var(--on-primary-container);
+}
+.btn-pill.is-active {
+  background: var(--tertiary);
+  border-color: var(--tertiary);
+  color: var(--on-primary);
+}
+
+/* Topic Filter Bar */
+.filter-row {
+  display: grid;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--warm-hairline);
+}
+.filter-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: var(--warm-hairline);
+  background: var(--background);
+  color: var(--on-surface-variant);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.filter-btn:hover {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.filter-btn[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.active-filter-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border: 1px solid var(--tertiary-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.active-filter-banner[hidden] { display: none; }
+
+/* Inline Tap/Hover Term Chips */
+.term-chip {
+  display: inline;
+  background: none;
+  border: none;
+  border-bottom: 1.5px dashed var(--tertiary);
+  padding: 0 2px;
+  margin: 0;
+  font: inherit;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--tertiary);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.term-chip:hover,
+.term-chip[aria-expanded="true"] {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+
+/* Term Definition Popover */
+.term-popover {
+  position: fixed;
+  z-index: 60;
+  width: min(360px, calc(100vw - 24px));
+  background: var(--surface-container-low);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  box-shadow: var(--popover-shadow);
+  display: grid;
+  gap: var(--space-sm);
+}
+.term-popover[hidden] { display: none; }
+.term-popover-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.term-popover-title {
+  font-family: var(--font-headline);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--on-surface);
+}
+.term-popover-close {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: var(--rounded-full);
+  border: var(--warm-hairline);
+  background: var(--background);
+  color: var(--on-surface);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.term-popover-body {
+  font-size: 0.92rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+.term-popover-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+  border-top: var(--warm-hairline);
+}
+.term-popover-link {
+  background: none;
+  border: none;
+  padding: var(--space-xs) 0;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Section 1: Four-Part Anatomy (Riad Arch Cards) */
+.anatomy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.arch-card {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-arch);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  align-content: start;
+  gap: var(--space-sm);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.arch-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--soft-shadow-raised);
+}
+.arch-card.is-featured {
+  background: var(--primary-container);
+  border-color: var(--primary-border);
+}
+.arch-header {
+  text-align: center;
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--warm-hairline);
+  display: grid;
+  gap: var(--space-xs);
+}
+.arch-plain {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.arch-term {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.95rem;
+  line-height: 1.08;
+  margin: 0;
+  color: var(--on-surface);
+}
+.arch-arabic {
+  font-family: var(--font-arabic);
+  font-size: 1.35rem;
+  color: var(--primary);
+}
+.arch-detail-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+.arch-detail-list li strong {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tertiary);
+  margin-bottom: 2px;
+}
+
+/* Section 2: Interactive Concept Map */
+.concept-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.map-canvas-wrap {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--soft-shadow);
+  position: relative;
+}
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--warm-hairline);
+  font-size: 0.82rem;
+  color: var(--on-surface-variant);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.swatch-foundation { background: var(--tertiary); }
+.swatch-pathology { background: var(--primary); }
+.swatch-cure { background: var(--secondary); }
+
+.map-grid-desktop {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  z-index: 2;
+}
+.map-svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.map-node-btn {
+  position: relative;
+  z-index: 2;
+}
+.section-header-flush { margin-bottom: 0; }
+.audit-meta-note {
+  font-size: 0.88rem;
+  color: var(--on-surface-variant);
+}
+.status-detail-copy {
+  margin: var(--space-xs) 0 0;
+}
+.empty-copy { margin: 0; }
+.map-tier-label {
+  grid-column: 1 / -1;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+.map-tier-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--outline-variant);
+}
+
+.map-node-btn {
+  width: 100%;
+  min-height: 76px;
+  text-align: left;
+  background: var(--background);
+  border: 1.5px solid var(--outline-variant);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+  align-content: center;
+  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.map-node-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--soft-shadow-raised);
+  border-color: var(--primary-border);
+}
+.map-node-btn.is-selected {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  box-shadow: var(--soft-shadow-raised);
+}
+.map-node-btn.is-connected:not(.is-selected) {
+  background: var(--tertiary-container);
+  border-color: var(--tertiary);
+}
+.map-node-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+.map-node-btn[data-role="pathology"] .map-node-kicker {
+  color: var(--primary);
+}
+.map-node-btn[data-role="cure"] .map-node-kicker {
+  color: var(--secondary);
+}
+.map-node-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+.map-node-sub {
+  font-size: 0.82rem;
+  color: var(--on-surface-variant);
+}
+
+.map-flow-hint {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.map-detail-panel {
+  background: var(--surface-container-low);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  gap: var(--space-md);
+}
+.detail-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.badge-emerald {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border: 1px solid var(--tertiary-border);
+  padding: 4px 12px;
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badge-brass {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  border: 1px solid var(--warning-border);
+  padding: 4px 12px;
+  border-radius: var(--rounded-full);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.detail-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.7rem;
+  line-height: 1.12;
+  margin: 0;
+}
+.detail-text {
+  margin: 0;
+  color: var(--on-surface);
+  font-size: 0.96rem;
+}
+.detail-subbox {
+  background: var(--background);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.9rem;
+}
+.detail-subbox strong {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--secondary);
+  margin-bottom: 4px;
+}
+.connected-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.conn-pill {
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: var(--rounded-full);
+  background: var(--background);
+  border: var(--warm-hairline);
+  color: var(--tertiary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.conn-pill:hover {
+  background: var(--tertiary-container);
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+}
+
+/* Section 3: Expandable / Collapsible Five Lectures */
+.lectures-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.lecture-stack {
+  display: grid;
+  gap: var(--space-lg);
+}
+.lecture-card {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--soft-shadow);
+  overflow: hidden;
+}
+.lecture-card[hidden] { display: none; }
+.lecture-summary-band {
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.lecture-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.lecture-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+.lecture-heading {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.15;
+  margin: 0;
+  color: var(--on-surface);
+}
+.lecture-heading em {
+  font-style: italic;
+  color: var(--primary);
+}
+.lecture-thesis {
+  margin: 0;
+  color: var(--on-surface-variant);
+  max-width: 68ch;
+}
+.takeaway-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.takeaway-pill {
+  background: var(--background);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.88rem;
+}
+.takeaway-pill strong {
+  color: var(--primary);
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 2px;
+}
+
+.lecture-body {
+  border-top: var(--warm-hairline);
+  background: var(--background);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+}
+.lecture-body[hidden] { display: none; }
+
+.two-col-prose {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.study-box {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+.study-box h4 {
+  font-family: var(--font-headline);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--on-surface);
+}
+.study-box ul, .study-box ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--space-xs);
+  font-size: 0.94rem;
+}
+.study-box p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.callout-cure {
+  background: var(--tertiary-container);
+  border: 1px solid var(--tertiary-border);
+  color: var(--on-tertiary-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.callout-cure strong {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.callout-warning {
+  background: var(--primary-container);
+  border: 1px solid var(--primary-border);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.callout-warning strong {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Practice Checklists (Blank by Default) */
+.practice-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  min-height: 44px;
+}
+.practice-check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--tertiary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Section 4: Diagnostic Tables (Desktop Tables -> Mobile Card Stack) */
+.diagnostic-stack {
+  display: grid;
+  gap: var(--space-xl);
+}
+.table-card {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  gap: var(--space-md);
+}
+.table-card[hidden] { display: none; }
+.table-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.table-card-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.55rem;
+  margin: 0;
+}
+.responsive-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.responsive-table thead th {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1.5px solid var(--outline);
+}
+.responsive-table tbody td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--warm-hairline);
+  vertical-align: top;
+}
+.responsive-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Section 5: Interactive 3-Test Ghurur Self-Audit */
+.audit-section {
+  background: var(--surface-container);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+}
+.audit-section[hidden] { display: none; }
+.audit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.audit-form-card {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.field-group {
+  display: grid;
+  gap: 6px;
+}
+.field-label {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+}
+.field-select,
+.field-textarea,
+.field-input {
+  width: 100%;
+  background: var(--background);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--on-surface);
+  font-size: 0.95rem;
+}
+.field-select {
+  padding-right: 2.25rem;
+  min-height: 44px;
+}
+.field-input {
+  min-height: 44px;
+}
+.field-textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+.audit-check-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+.audit-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  min-height: 48px;
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.audit-check-item:hover {
+  border-color: var(--primary-border);
+}
+.audit-check-item input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.audit-check-copy strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--on-surface);
+}
+.audit-check-copy span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+}
+
+.audit-result-card {
+  background: var(--surface-container-low);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.score-readout {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.score-num {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 2.75rem;
+  line-height: 1;
+  color: var(--primary);
+}
+.audit-status-banner {
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  font-size: 0.94rem;
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+}
+.audit-status-banner.status-clear {
+  background: var(--background);
+  border-color: var(--outline-variant);
+}
+.audit-status-banner.status-caution {
+  background: var(--secondary-container);
+  border-color: var(--warning-border);
+  color: var(--on-secondary-container);
+}
+.audit-status-banner.status-alert {
+  background: var(--error-container);
+  border-color: var(--primary-border);
+  color: var(--on-error-container);
+}
+
+/* Section 6: Lexicon */
+.lexicon-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: end;
+  margin-bottom: var(--space-md);
+}
+.lexicon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.lex-card {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.lex-card[hidden] { display: none; }
+.lex-card.is-highlighted {
+  border-color: var(--primary);
+  background: var(--primary-container);
+  box-shadow: var(--soft-shadow-raised);
+}
+.lex-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.lex-english {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--on-surface);
+}
+.lex-translit {
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+.lex-def {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--on-surface-variant);
+}
+.lex-empty {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  text-align: center;
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: center;
+}
+.lex-empty[hidden] { display: none; }
+
+/* Footer */
+.page-footer {
+  border-top: var(--warm-hairline);
+  padding-top: var(--space-lg);
+  color: var(--on-surface-variant);
+  font-size: 0.88rem;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Poster / Print View Mode */
+body.is-poster-view .page-shell {
+  max-width: 1280px;
+  gap: var(--space-lg);
+}
+body.is-poster-view .utility-panel {
+  border-style: dashed;
+}
+body.is-poster-view .lecture-stack {
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+}
+.print-only-btn { display: none; }
+body.is-poster-view .print-only-btn { display: inline-flex; }
+
+@media print {
+  body { background: var(--background); }
+  .utility-panel, .lectures-controls, .detail-actions, .lexicon-controls, .term-popover {
+    display: none !important;
+  }
+  .lecture-body[hidden] { display: grid !important; }
+  .lecture-card, .arch-card, .table-card, .lex-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .concept-map-layout,
+  .audit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-md) var(--space-sm) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+  .utility-panel,
+  .map-canvas-wrap,
+  .map-detail-panel,
+  .lecture-summary-band,
+  .lecture-body,
+  .table-card,
+  .audit-section,
+  .audit-form-card,
+  .audit-result-card {
+    padding: var(--space-md);
+  }
+  .map-grid-desktop {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+  .map-node-btn {
+    position: relative;
+  }
+  .lexicon-controls {
+    grid-template-columns: 1fr;
+  }
+
+  /* Responsive Card-Stacked Tables on Mobile */
+  .responsive-table thead {
+    display: none;
+  }
+  .responsive-table,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table td {
+    display: block;
+    width: 100%;
+  }
+  .responsive-table tbody tr {
+    background: var(--background);
+    border: var(--warm-hairline);
+    border-radius: var(--rounded);
+    padding: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-sm);
+  }
+  .responsive-table tbody td {
+    border-bottom: var(--warm-hairline);
+    padding: var(--space-xs) 0;
+  }
+  .responsive-table tbody td:last-child {
+    border-bottom: none;
+  }
+  .responsive-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin-bottom: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="page-shell">
+
+  <!-- HERO HEADER -->
+  <header class="hero-block">
+    <div class="kicker-row">
+      <span>Science of the Soul · ʿIlm al-Nafs</span>
+      <span class="kicker-meta">5-Lecture Study Guide · Dr. Francesca Bocca-Aldaqre</span>
+    </div>
+    <h1 class="hero-title">The Map Was Always <em>There</em></h1>
+    <p class="hero-lede">
+      A plain-English study guide and interactive concept map for the complete five-part Islamic Psychology lecture series—tracing how the classical anatomy of the human soul diagnoses modern imposter syndrome, marital breakdown, digital compulsion, and family self-delusion.
+    </p>
+    <div class="ornament-rule" aria-hidden="true"><span>◆</span><span>Four Faculties · Five Arenas · One Path</span><span>◆</span></div>
+  </header>
+
+  <!-- JUMP-TO-SECTION NAV, POSTER VIEW & TOPIC FILTERS -->
+  <section class="utility-panel" aria-label="Navigation and Topic Filters">
+    <div class="nav-top-row">
+      <nav class="jump-nav" aria-label="Jump to section">
+        <a class="jump-link" href="#anatomy">1. Soul Anatomy</a>
+        <a class="jump-link" href="#concept-map">2. Concept Map</a>
+        <a class="jump-link" href="#lectures">3. Five Lectures</a>
+        <a class="jump-link" href="#diagnostics">4. Diagnostic Tables</a>
+        <a class="jump-link" href="#ghurur-audit">5. Self-Delusion Audit</a>
+        <a class="jump-link" href="#lexicon">6. Arabic–English Lexicon</a>
+      </nav>
+      <div class="view-actions">
+        <button type="button" class="btn-pill" id="poster-toggle-btn" aria-pressed="false" onclick="togglePosterView()">
+          Print / Poster View
+        </button>
+        <button type="button" class="btn-pill is-primary print-only-btn" onclick="triggerPrint()">
+          Print Guide
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <span class="filter-label">Filter Study Guide by Topic (hides non-matching sections)</span>
+      <div class="filter-pills" role="group" aria-label="Topic filters">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" onclick="setTopicFilter('all')">All Topics</button>
+        <button type="button" class="filter-btn" data-filter="l1" aria-pressed="false" onclick="setTopicFilter('l1')">L1: Soul Anatomy &amp; States</button>
+        <button type="button" class="filter-btn" data-filter="l2" aria-pressed="false" onclick="setTopicFilter('l2')">L2: Pride &amp; Imposter Syndrome</button>
+        <button type="button" class="filter-btn" data-filter="l3" aria-pressed="false" onclick="setTopicFilter('l3')">L3: Marriage &amp; Heart Diseases</button>
+        <button type="button" class="filter-btn" data-filter="l4" aria-pressed="false" onclick="setTopicFilter('l4')">L4: Screens &amp; Habit Rewiring</button>
+        <button type="button" class="filter-btn" data-filter="l5" aria-pressed="false" onclick="setTopicFilter('l5')">L5: Parenting, Elders &amp; Ghurūr</button>
+        <button type="button" class="filter-btn" data-filter="cures" aria-pressed="false" onclick="setTopicFilter('cures')">Practical Cures &amp; Audits</button>
+      </div>
+    </div>
+
+    <div id="active-filter-banner" class="active-filter-banner" hidden>
+      <span id="active-filter-text">Showing filtered topic.</span>
+      <button type="button" class="btn-pill" onclick="setTopicFilter('all')">Show All Topics</button>
+    </div>
+  </section>
+
+  <!-- SECTION 1: FOUR-PART ANATOMY -->
+  <section id="anatomy" data-section-topics="all l1">
+    <div class="section-header">
+      <span class="section-kicker">01 · Foundational Map (Lecture 1)</span>
+      <h2 class="section-title">The Four-Part Anatomy of the <em>Human Being</em></h2>
+      <p class="section-intro">
+        Before diagnosing specific struggles, classical Islamic psychology names four distinct faculties inside every person. Tap or hover any dotted term throughout this guide for an instant definition.
+      </p>
+    </div>
+
+    <div class="anatomy-grid">
+      <article class="arch-card">
+        <div class="arch-header">
+          <span class="arch-plain">The Self That Wants</span>
+          <h3 class="arch-term">Nafs</h3>
+          <span class="arch-arabic" lang="ar" dir="rtl">نَفْس</span>
+        </div>
+        <ul class="arch-detail-list">
+          <li><strong>Everyday Signal</strong>First-person sentences: “I want, I deserve, I am tired, I am offended.” From the root <em>nafas</em> (breath).</li>
+          <li><strong>Core Nature</strong>Not evil and not Freud’s animal <em>id</em>—it is yours, constant, and trainable like a horse or a muscle.</li>
+          <li><strong>Nourishment &amp; Care</strong>Trained through <button type="button" class="term-chip" data-term="muhasabah">muḥāsabah</button> (daily accounting), limits, and <button type="button" class="term-chip" data-term="suluk">sulūk</button> (spiritual discipline).</li>
+        </ul>
+      </article>
+
+      <article class="arch-card is-featured">
+        <div class="arch-header">
+          <span class="arch-plain">The Heart That Perceives</span>
+          <h3 class="arch-term">Qalb</h3>
+          <span class="arch-arabic" lang="ar" dir="rtl">قَلْب</span>
+        </div>
+        <ul class="arch-detail-list">
+          <li><strong>Everyday Signal</strong>Not sentimentality or feelings—it is the organ of inner perception that recognizes truth, sincerity, and God’s presence.</li>
+          <li><strong>Core Nature</strong>Literally “that which turns over.” It flips rapidly between devotion, distraction, love, and resentment.</li>
+          <li><strong>What Clouds It</strong>Diseases such as <button type="button" class="term-chip" data-term="kibr">kibr</button> (pride), <button type="button" class="term-chip" data-term="hasad">ḥasad</button> (envy), and <button type="button" class="term-chip" data-term="riya">riyāʾ</button> (performing).</li>
+        </ul>
+      </article>
+
+      <article class="arch-card">
+        <div class="arch-header">
+          <span class="arch-plain">The Dimension from God</span>
+          <h3 class="arch-term">Rūḥ</h3>
+          <span class="arch-arabic" lang="ar" dir="rtl">رُوح</span>
+        </div>
+        <ul class="arch-detail-list">
+          <li><strong>Everyday Signal</strong>Quiet spiritual vitality; when starved, a person describes feeling “hollow” or unable to feel prayer.</li>
+          <li><strong>Core Nature</strong>“From the command of my Lord” (Qur’an 17:85). Indestructible in itself; only its channel to the rest of you gets blocked.</li>
+          <li><strong>Nourishment &amp; Care</strong>Fed by what comes from God’s command: Qur’an recitation, attentive prayer, and <button type="button" class="term-chip" data-term="dhikr">dhikr</button>.</li>
+        </ul>
+      </article>
+
+      <article class="arch-card">
+        <div class="arch-header">
+          <span class="arch-plain">The Original Orientation</span>
+          <h3 class="arch-term">Fiṭrah</h3>
+          <span class="arch-arabic" lang="ar" dir="rtl">فِطْرَة</span>
+        </div>
+        <ul class="arch-detail-list">
+          <li><strong>Everyday Signal</strong>Why a person far from practice can hear Qur’an or experience unexpected mercy and weep before thinking.</li>
+          <li><strong>Core Nature</strong>Indestructible inborn inclination toward truth and Allah. Buried under sin or trauma, never erased.</li>
+          <li><strong>Parenting Mandate</strong>Parents do not install faith from outside; their job is to protect and water what is already there.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE CONCEPT MAP -->
+  <section id="concept-map">
+    <div class="section-header">
+      <span class="section-kicker">02 · Interactive Architecture</span>
+      <h2 class="section-title">How All Five Lectures <em>Connect</em></h2>
+      <p class="section-intro">
+        Select any node below to inspect how inner faculties, heart diseases, modern symptoms, and classical cures link across the series—or jump straight to its filtered study notes.
+      </p>
+    </div>
+
+    <div class="concept-map-layout">
+      <div class="map-canvas-wrap">
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-swatch swatch-foundation"></span> Foundation &amp; Orientation</span>
+          <span class="legend-item"><span class="legend-swatch swatch-pathology"></span> Heart Disease &amp; Modern Mask</span>
+          <span class="legend-item"><span class="legend-swatch swatch-cure"></span> Path &amp; Practical Cure</span>
+        </div>
+
+        <div class="map-grid-desktop" id="concept-map-grid">
+          <svg class="map-svg-layer" id="concept-map-svg" aria-hidden="true"></svg>
+          <div class="map-tier-label">Tier 1 · The Map &amp; Inner Movement (Lecture 1)</div>
+
+          <button type="button" class="map-node-btn is-selected" data-node="anatomy" data-role="foundation" onclick="selectConceptNode('anatomy')">
+            <span class="map-node-kicker"><span>Lecture 1 · Core Map</span><span>4 Faculties</span></span>
+            <span class="map-node-title">Anatomy of the Soul</span>
+            <span class="map-node-sub">Nafs · Qalb · Rūḥ · Fiṭrah</span>
+          </button>
+
+          <button type="button" class="map-node-btn" data-node="states" data-role="foundation" onclick="selectConceptNode('states')">
+            <span class="map-node-kicker"><span>Lecture 1 · States</span><span>3 Stages</span></span>
+            <span class="map-node-title">Three States of the Self</span>
+            <span class="map-node-sub">Ammārah → Lawwāmah → Muṭmaʾinnah</span>
+          </button>
+
+          <div class="map-tier-label">Tier 2 · Walking the Map into Life Arenas (Lectures 2–4)</div>
+
+          <button type="button" class="map-node-btn" data-node="kibr" data-role="pathology" onclick="selectConceptNode('kibr')">
+            <span class="map-node-kicker"><span>Lecture 2 · Disease 01</span><span>7 Roots</span></span>
+            <span class="map-node-title">Pride &amp; Imposter Syndrome</span>
+            <span class="map-node-sub">Manifest &amp; Hidden Kibr</span>
+          </button>
+
+          <button type="button" class="map-node-btn" data-node="marriage" data-role="pathology" onclick="selectConceptNode('marriage')">
+            <span class="map-node-kicker"><span>Lecture 3 · Arena 01</span><span>5 Diseases</span></span>
+            <span class="map-node-title">Marriage as Heart Mirror</span>
+            <span class="map-node-sub">Covenant (Mīthāq) Under Pressure</span>
+          </button>
+
+          <button type="button" class="map-node-btn" data-node="screens" data-role="pathology" onclick="selectConceptNode('screens')">
+            <span class="map-node-kicker"><span>Lecture 4 · Arena 02</span><span>4 Profiles</span></span>
+            <span class="map-node-title">Screens &amp; Untrained Desire</span>
+            <span class="map-node-sub">Ghaflah, Lahw &amp; Hawā Loops</span>
+          </button>
+
+          <button type="button" class="map-node-btn" data-node="takhliyah" data-role="cure" onclick="selectConceptNode('takhliyah')">
+            <span class="map-node-kicker"><span>Lecture 4 · Mechanism</span><span>Habit Law</span></span>
+            <span class="map-node-title">Removal &amp; Cultivation</span>
+            <span class="map-node-sub">Takhliyah + Taḥliyah (Rāḥah)</span>
+          </button>
+
+          <div class="map-tier-label">Tier 3 · Generational Transmission &amp; Daily Repair (Lecture 5 + Series)</div>
+
+          <button type="button" class="map-node-btn" data-node="ghurur" data-role="pathology" onclick="selectConceptNode('ghurur')">
+            <span class="map-node-kicker"><span>Lecture 5 · Lock</span><span>3 Tests</span></span>
+            <span class="map-node-title">Self-Delusion in Families</span>
+            <span class="map-node-sub">Ghurūr, Parenting &amp; Aging Parents</span>
+          </button>
+
+          <button type="button" class="map-node-btn" data-node="cures" data-role="cure" onclick="selectConceptNode('cures')">
+            <span class="map-node-kicker"><span>Series-Wide · Sulūk</span><span>Daily Tools</span></span>
+            <span class="map-node-title">Prophetic Cure &amp; Companionship</span>
+            <span class="map-node-sub">Tawāḍuʿ · Muḥāsabah · Ṣuḥbah</span>
+          </button>
+        </div>
+
+        <div class="map-flow-hint">
+          <strong>Series Flow:</strong> Untrained <em>Nafs</em> → hidden <em>Kibr</em> → exposed in <em>Marriage</em> → numbed by <em>Screens</em> → justified by <em>Ghurūr</em> → healed through <em>Sulūk</em>.
+        </div>
+      </div>
+
+      <!-- Detail Panel -->
+      <aside class="map-detail-panel" id="concept-detail-panel" aria-live="polite">
+        <div class="detail-badge-row">
+          <span class="badge-emerald" id="detail-lecture-badge">Lecture 1</span>
+          <span class="badge-brass" id="detail-arabic-badge">Nafs · Qalb · Rūḥ · Fiṭrah</span>
+        </div>
+        <h3 class="detail-title" id="detail-title">Anatomy of the Soul</h3>
+        <p class="detail-text" id="detail-summary"></p>
+        <div class="detail-subbox">
+          <strong>Key Clinical Insight</strong>
+          <span id="detail-insight"></span>
+        </div>
+        <div class="detail-subbox">
+          <strong>Connected Nodes (tap to explore)</strong>
+          <div class="connected-pills" id="detail-connections"></div>
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="btn-pill is-primary" id="detail-filter-btn" onclick="applyNodeFilter()">
+            Filter Study Guide to This Topic
+          </button>
+          <button type="button" class="btn-pill" id="detail-jump-btn" onclick="jumpToNodeSection()">
+            Jump to Section
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THE FIVE LECTURES (EXPANDABLE / COLLAPSIBLE) -->
+  <section id="lectures">
+    <div class="section-header">
+      <span class="section-kicker">03 · Complete Lecture Study Notes</span>
+      <h2 class="section-title">All Five Lectures at a <em>Glance</em></h2>
+      <p class="section-intro">
+        Scan the plain-English thesis and key takeaways of each session, then expand any lecture for its full clinical framework, Q&amp;A guidance, and weekly practice.
+      </p>
+    </div>
+
+    <div class="lectures-controls">
+      <span class="filter-label" id="lecture-count-status">Showing all 5 lectures</span>
+      <div class="view-actions">
+        <button type="button" class="btn-pill" onclick="setAllLecturesExpanded(true)">Expand All 5 Lectures</button>
+        <button type="button" class="btn-pill" onclick="setAllLecturesExpanded(false)">Collapse All</button>
+      </div>
+    </div>
+
+    <div class="lecture-stack">
+
+      <!-- LECTURE 1 -->
+      <article class="lecture-card" id="lecture-1" data-lecture="1" data-topics="all l1 cures">
+        <div class="lecture-summary-band">
+          <div class="lecture-meta-row">
+            <span class="badge-emerald">Lecture 01 · June 13, 2026</span>
+            <button type="button" class="btn-pill" id="toggle-btn-1" aria-expanded="false" aria-controls="lecture-body-1" onclick="toggleLecture(1)">
+              Open Lecture Notes
+            </button>
+          </div>
+          <div class="lecture-title-row">
+            <h3 class="lecture-heading">The Three States of the Self &amp; the Path of Inner Growth (<em>Nafs &amp; Sulūk</em>)</h3>
+          </div>
+          <p class="lecture-thesis">
+            Long before modern psychology, Islamic scholarship mapped the human being into four faculties and three Quranic states of the self—framing inner health not as a quick six-session fix, but as a lifelong journey (<button type="button" class="term-chip" data-term="suluk">sulūk</button>) done in community.
+          </p>
+          <div class="takeaway-strip">
+            <div class="takeaway-pill"><strong>Heart ≠ Feelings</strong>The <em>qalb</em> is an organ of spiritual perception that sees truth when clean and clouds when diseased.</div>
+            <div class="takeaway-pill"><strong>Two Voices = Progress</strong>Living in <em>al-nafs al-lawwāmah</em> (inner struggle) is not failure; it is the workshop of return.</div>
+            <div class="takeaway-pill"><strong>Three Traps to Avoid</strong>Expecting fast fixes, going solo without companionship, and skipping foundational self-accounting.</div>
+          </div>
+        </div>
+
+        <div class="lecture-body" id="lecture-body-1" hidden>
+          <div class="two-col-prose">
+            <div class="study-box">
+              <h4>How the Three States Feel from Inside</h4>
+              <ul>
+                <li><strong>The Commanding Self (<button type="button" class="term-chip" data-term="ammara">al-Nafs al-Ammārah</button>):</strong> Desire fills the entire room with no observer present. Signature phrase: <em>“I couldn’t help it”</em> (45-minute phone scroll, sharp snap at a spouse, instant convenience lie). Even Prophet Yūsuf recognized this layer (Qur’an 12:53).</li>
+                <li><strong>The Self-Reproaching Self (<button type="button" class="term-chip" data-term="lawwama">al-Nafs al-Lawwāmah</button>):</strong> Two voices in the room—one pulled toward the urge, one knew better (Qur’an 75:2). Two malfunctions: (a) <em>waswasah</em> scrupulosity (self-hatred, doubting repentance), and (b) wearing a pious costume while nitpicking minor <em>fiqh</em> in others.</li>
+                <li><strong>The Self at Rest (<button type="button" class="term-chip" data-term="mutmainnah">al-Nafs al-Muṭmaʾinnah</button>):</strong> Not life without hardship—traffic is still bad and rude people still exist—but steadiness underneath. Test: praise does not inflate you, and blame does not shatter you (Qur’an 89:27–28).</li>
+              </ul>
+            </div>
+
+            <div class="study-box">
+              <h4>The Four Milestones of Sulūk &amp; Three Common Mistakes</h4>
+              <ol>
+                <li><strong>Heedlessness (<button type="button" class="term-chip" data-term="ghaflah">Ghaflah</button>):</strong> Default autopilot between prayers.</li>
+                <li><strong>Awakening (<button type="button" class="term-chip" data-term="yaqzah">Yaqẓah</button>):</strong> A verse, loss, or moment of clarity wakes you to your inner condition.</li>
+                <li><strong>Purification (<button type="button" class="term-chip" data-term="tazkiyah">Tazkiyah</button>):</strong> Sequential clinical treatment of specific heart diseases (mapped across 100 stations by al-Harawī and <em>Iḥyāʾ</em> by al-Ghazālī).</li>
+                <li><strong>Closeness to Allah (<button type="button" class="term-chip" data-term="wilayah">Wilāyah</button>):</strong> Drawing near through voluntary devotion until Allah becomes your hearing and sight.</li>
+              </ol>
+              <p><strong>Avoid three errors:</strong> treating growth like a 6-week habit app, working solo without <button type="button" class="term-chip" data-term="suhbah">ṣuḥbah</button> (companionship), or chasing high mystical stations before mastering basic <button type="button" class="term-chip" data-term="muhasabah">muḥāsabah</button>.</p>
+            </div>
+          </div>
+
+          <div class="callout-cure">
+            <strong>Weekly Practice · Nightly Self-Accounting (Muḥāsabah)</strong>
+            <p>Sit for 5 minutes before sleep with a paper notebook (not a phone) and ask: (1) What did I do today that pleased Allah? (2) What displeased Him? (3) Where am I unsure? Take responsibility like Prophets Yūnus and Ādam—without excuses—to open the door of <button type="button" class="term-chip" data-term="tawbah">tawbah</button>.</p>
+            <label class="practice-check-row">
+              <input type="checkbox" id="weekly-w1" onchange="toggleWeeklyCheck('w1', this.checked)">
+              <span>I wrote down one <em>Ammārah</em>, one <em>Lawwāmah</em>, and one <em>Muṭmaʾinnah</em> moment in a notebook before sleep.</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECTURE 2 -->
+      <article class="lecture-card" id="lecture-2" data-lecture="2" data-topics="all l2 cures">
+        <div class="lecture-summary-band">
+          <div class="lecture-meta-row">
+            <span class="badge-emerald">Lecture 02 · July 25, 2026</span>
+            <button type="button" class="btn-pill" id="toggle-btn-2" aria-expanded="false" aria-controls="lecture-body-2" onclick="toggleLecture(2)">
+              Open Lecture Notes
+            </button>
+          </div>
+          <div class="lecture-title-row">
+            <h3 class="lecture-heading">Arrogance, Imposter Syndrome &amp; the Seven Roots of Pride (<em>Kibr</em>)</h3>
+          </div>
+          <p class="lecture-thesis">
+            Loud arrogance and chronic imposter syndrome are not opposites—they are the same disease (<button type="button" class="term-chip" data-term="kibr">kibr</button>) wearing two costumes. Both place the self, rather than Allah, at the center of the inner universe.
+          </p>
+          <div class="takeaway-strip">
+            <div class="takeaway-pill"><strong>Prophetic Definition</strong><em>Kibr</em> has two halves: rejecting truth (vertical) and looking down on people (horizontal).</div>
+            <div class="takeaway-pill"><strong>Why Affirmations Fail</strong>Telling yourself “I am enough” treats diabetes with sugar—it keeps the self on the throne.</div>
+            <div class="takeaway-pill"><strong>The Cure: Tawāḍuʿ</strong>Replace “Am I good enough?” with “What is the next right action Allah asks of me?”</div>
+          </div>
+        </div>
+
+        <div class="lecture-body" id="lecture-body-2" hidden>
+          <div class="two-col-prose">
+            <div class="study-box">
+              <h4>Narcissism vs. Kibr &amp; The Two Costumes</h4>
+              <ul>
+                <li><strong>Original Sin of Creation:</strong> Iblīs refused to prostrate not from lust or greed, but from self-elevation: <em>“I am better than him.”</em> Even a mustard seed’s weight bars Paradise (Ṣaḥīḥ Muslim).</li>
+                <li><strong>Narcissism vs. Kibr:</strong> Clinical narcissism (DSM) is rare (0.5–5%) and behavioral. <em>Kibr</em> is universal, internal to the <em>qalb</em>, and invisible—two worshippers in the same prayer row can look identical while one carries <em>kibr</em>.</li>
+                <li><strong>Manifest Kibr:</strong> Expecting to be greeted first, demanding prominent seats, refusing public correction, and judging others’ loud pride (<em>“I would never act like that”</em> is itself <em>kibr</em>).</li>
+                <li><strong>Hidden Kibr (Imposter Syndrome):</strong> Obsessive “Am I good enough?” monitoring treats the self as a fragile project requiring defense. The illness is excessive self-centrality, not low confidence.</li>
+              </ul>
+            </div>
+
+            <div class="study-box">
+              <h4>Imitating the Prophetic Posture &amp; Three-Part Cure</h4>
+              <p>The Prophet ﷺ passed every diagnostic cleanly—accepting correction from youth, women, and former slaves; initiating <em>salām</em> to children; mending his own sandals; and bowing so low entering Makkah victorious that his beard neared the saddle.</p>
+              <ol>
+                <li><strong>Contemplative Knowledge:</strong> Reflect on our origin from a drop of fluid, our grave destination, and total moment-by-moment dependence on Allah.</li>
+                <li><strong>Deliberate Self-Lowering (<em>ʿAmal</em>):</strong> Take the humble seat, greet people society overlooks first, serve physically where you are usually served—so the heart learns from the body.</li>
+                <li><strong>Truth-Telling Companionship (<button type="button" class="term-chip" data-term="suhbah">Ṣuḥbah</button>):</strong> Seek friends unafraid to name your blind spots rather than people who flatter you.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="callout-cure">
+            <strong>Weekly Practice · Track One Soil of Pride Without Performing</strong>
+            <p>From Al-Ghazālī’s seven roots (see Diagnostic Table 2 below), pick the single soil that made you most uncomfortable. For one week, do not try to look humble—simply observe the half-second inner shift in your <em>qalb</em> and record it in nightly <em>muḥāsabah</em>.</p>
+            <label class="practice-check-row">
+              <input type="checkbox" id="weekly-w2" onchange="toggleWeeklyCheck('w2', this.checked)">
+              <span>I identified my sharpest root of <em>kibr</em> and logged my heart’s half-second reactions during the week.</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECTURE 3 -->
+      <article class="lecture-card" id="lecture-3" data-lecture="3" data-topics="all l3 cures">
+        <div class="lecture-summary-band">
+          <div class="lecture-meta-row">
+            <span class="badge-emerald">Lecture 03 · September 12, 2026</span>
+            <button type="button" class="btn-pill" id="toggle-btn-3" aria-expanded="false" aria-controls="lecture-body-3" onclick="toggleLecture(3)">
+              Open Lecture Notes
+            </button>
+          </div>
+          <div class="lecture-title-row">
+            <h3 class="lecture-heading">“My Spouse Is Not My Therapist” — Psychology of Muslim <em>Marriage</em></h3>
+          </div>
+          <p class="lecture-thesis">
+            Most marital crises are not communication problems—they are two unhealed heart conditions colliding under pressure inside a solemn covenant (<button type="button" class="term-chip" data-term="mithaq">mīthāq ghalīẓ</button>).
+          </p>
+          <div class="takeaway-strip">
+            <div class="takeaway-pill"><strong>Covenant, Not Therapy</strong>Qur’an 4:21 calls marriage a solemn covenant—the same phrase used for the prophets.</div>
+            <div class="takeaway-pill"><strong>Nuclear Overload</strong>Asking one spouse to replace an entire village of friends, elders, and counselors breaks the bond.</div>
+            <div class="takeaway-pill"><strong>Work on Your Own Heart</strong>You are the project, not your spouse; throw away the internal scoreboard.</div>
+          </div>
+        </div>
+
+        <div class="lecture-body" id="lecture-body-3" hidden>
+          <div class="two-col-prose">
+            <div class="study-box">
+              <h4>Quranic Purpose vs. Modern Structural Overload</h4>
+              <ul>
+                <li><strong>Heart States Require Clean Hearts:</strong> Qur’an 30:21 names tranquility (<button type="button" class="term-chip" data-term="sakinah">sakīnah</button>), affection (<button type="button" class="term-chip" data-term="mawaddah">mawaddah</button>), and mercy (<button type="button" class="term-chip" data-term="rahmah">raḥmah</button>) as the fruits of marriage. Because tranquility enters hearts remembering Allah (13:28), a heart crowded with pride or resentment cannot receive it.</li>
+                <li><strong>Testing Fire (<em>Fitnah</em>):</strong> Marriage is “half the religion” because solitary life hides pride and impatience; sustained intimacy acts like fire refining gold, exposing what was already in each heart.</li>
+                <li><strong>Why Modern Homes Strain Couples:</strong> Single-family isolated homes and the loss of same-gender circles forced one spouse to serve as therapist, best friend, co-parent, and spiritual anchor simultaneously.</li>
+              </ul>
+            </div>
+
+            <div class="study-box">
+              <h4>Q&amp;A Insights &amp; Practical Marital Interventions</h4>
+              <ul>
+                <li><strong>Apologize First Without Clauses:</strong> Saying <em>“You were right, I was wrong”</em> full stop—without adding how they provoked you—directly dissolves <em>kibr</em>.</li>
+                <li><strong>Deliberate Forgiveness:</strong> In Islam, forgiveness is a decision before Allah, not waiting for pain to vanish.</li>
+                <li><strong>Re-distribute Emotional Load:</strong> Cultivate vibrant same-gender circles (<em>ṣuḥbah</em>), pray or read a few lines of Qur’an together, and accept that a normal marriage is imperfect—never compare against curated social feeds.</li>
+                <li><strong>Watch Against Suspicion (<em>Sūʾ al-Ẓann</em>):</strong> Childhood images of a punitive God often fuel chronic marital suspicion (“waiting for the catch”).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-warning">
+            <strong>Crisis Boundary · Functional Hardship vs. Abuse</strong>
+            <p>These inner tools assume a difficult yet functional marriage. Spiritual abuse, physical violence, sustained infidelity, active addiction, or severe untreated mental illness require outside intervention—reviving Qur’anic arbitration (<button type="button" class="term-chip" data-term="hakam">ḥakam</button>, Qur’an 4:35) with unbiased arbiters, and recognizing that divorce is legitimate when real harm persists, especially to children.</p>
+          </div>
+
+          <div class="callout-cure">
+            <strong>Weekly Practice · Break the Scoreboard Before Sleep</strong>
+            <p>For seven nights, spend 60 seconds silently naming before Allah: <em>“What did my spouse do for me today that I did not acknowledge?”</em> Do not announce it as a performance—let it soften pride, envy, and scorekeeping.</p>
+            <label class="practice-check-row">
+              <input type="checkbox" id="weekly-w3" onchange="toggleWeeklyCheck('w3', this.checked)">
+              <span>I spent one quiet minute before sleep acknowledging an overlooked kindness from my spouse (or family member).</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECTURE 4 -->
+      <article class="lecture-card" id="lecture-4" data-lecture="4" data-topics="all l4 cures">
+        <div class="lecture-summary-band">
+          <div class="lecture-meta-row">
+            <span class="badge-emerald">Lecture 04 · October 17, 2026</span>
+            <button type="button" class="btn-pill" id="toggle-btn-4" aria-expanded="false" aria-controls="lecture-body-4" onclick="toggleLecture(4)">
+              Open Lecture Notes
+            </button>
+          </div>
+          <div class="lecture-title-row">
+            <h3 class="lecture-heading">The Screen &amp; the Soul — Rewiring Habits via Removal &amp; Cultivation (<em>Takhliyah &amp; Taḥliyah</em>)</h3>
+          </div>
+          <p class="lecture-thesis">
+            Addiction is not a permanent identity (“once an addict, always an addict”); it is an untrained <em>nafs</em> meeting algorithms engineered to exploit variable dopamine anticipation.
+          </p>
+          <div class="takeaway-strip">
+            <div class="takeaway-pill"><strong>Anticipation, Not Pleasure</strong>Dopamine spikes at the unpredictable cue (buzz, unlock), making reaching automatic.</div>
+            <div class="takeaway-pill"><strong>No Neutral Scrolling</strong>Every hour either polishes or clouds the <em>qalb</em>; true rest (<em>rāḥah</em>) feeds the <em>rūḥ</em>.</div>
+            <div class="takeaway-pill"><strong>Never Remove into a Void</strong>Pair removal (<em>takhliyah</em>) with vivid replacement (<em>taḥliyah</em>) or relapse follows in 48 hours.</div>
+          </div>
+        </div>
+
+        <div class="lecture-body" id="lecture-body-4" hidden>
+          <div class="two-col-prose">
+            <div class="study-box">
+              <h4>Neuroscience, Hope &amp; Dismantling “Decompression”</h4>
+              <ul>
+                <li><strong>Why Platforms Hook Us:</strong> Variable rewards (slot-machine feeds) trigger the largest dopamine surge before the reward arrives, migrating to the peripheral lit rectangle itself.</li>
+                <li><strong>Historical Proof of Transformation:</strong> ʿUmar ibn al-Khaṭṭāb, Ḥamzah ibn ʿAbd al-Muṭṭalib, and the entire city of Madīnah pouring wine into the streets in one afternoon prove that trained hearts are never permanently broken.</li>
+                <li><strong>Rest Is Rāḥah, Not Boiler Steam:</strong> Humans are not pressurized boilers needing “decompression.” Classical <button type="button" class="term-chip" data-term="rahah">rāḥah</button> shares the root of <em>rūḥ</em>: Sunnah rest (archery, horse riding, swimming, nature <button type="button" class="term-chip" data-term="tafakkur">tafakkur</button>, present family time) leaves you sharper and whole—screens leave you duller.</li>
+                <li><strong>Leisure Ceiling:</strong> Aim for 0 minutes of elective scrolling; <strong>30 minutes/day</strong> is an absolute upper ceiling.</li>
+              </ul>
+            </div>
+
+            <div class="study-box">
+              <h4>Three Mechanisms &amp; Reclaiming Civic Agency</h4>
+              <ul>
+                <li><strong><button type="button" class="term-chip" data-term="ghaflah">Ghaflah</button> (Heedlessness):</strong> Hours passed without noticing your inner state.</li>
+                <li><strong><button type="button" class="term-chip" data-term="lahw">Lahw</button> (Distraction):</strong> Misordered attention pulled away from what matters (Qur’an 62:11).</li>
+                <li><strong><button type="button" class="term-chip" data-term="hawa">Hawā</button> (Tailored Appetite):</strong> Zero-friction algorithms learning your private desires before a thought completes.</li>
+                <li><strong>Passivity vs. Planting the Seedling:</strong> Screens turn workers and neighbors from active builders into passive consumers. Islam commands action—even planting a seedling at the Final Hour.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-cure">
+            <strong>Weekly Practice · Replace One Moment &amp; Plan One Screen-Free Day</strong>
+            <p>(1) Pick one habitual phone window (morning wake-up, commute, queue, or bed) and substitute a named practice (one page of paper Qur’an, <em>dhikr</em>, calling a relative, or teaching a child chess in line). (2) Put the phone in a drawer from Fajr to Maghrib one day this week—only after pre-planning meals, walks, and visits.</p>
+            <label class="practice-check-row">
+              <input type="checkbox" id="weekly-w4" onchange="toggleWeeklyCheck('w4', this.checked)">
+              <span>I replaced one daily phone habit with a concrete nourishing practice (or completed a planned screen-free day).</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- LECTURE 5 -->
+      <article class="lecture-card" id="lecture-5" data-lecture="5" data-topics="all l5 cures">
+        <div class="lecture-summary-band">
+          <div class="lecture-meta-row">
+            <span class="badge-emerald">Lecture 05 · November 14, 2026</span>
+            <button type="button" class="btn-pill" id="toggle-btn-5" aria-expanded="false" aria-controls="lecture-body-5" onclick="toggleLecture(5)">
+              Open Lecture Notes
+            </button>
+          </div>
+          <div class="lecture-title-row">
+            <h3 class="lecture-heading">The Entitled Child, the Exhausted Parent &amp; Overcoming Self-Delusion (<em>Ghurūr</em>)</h3>
+          </div>
+          <p class="lecture-thesis">
+            Most adults stand simultaneously as shepherds to children and adult children to aging parents. What blocks excellence (<button type="button" class="term-chip" data-term="ihsan">iḥsān</button>) in both directions is <button type="button" class="term-chip" data-term="ghurur">ghurūr</button>—the <em>nafs</em> disguising self-interest as virtue or therapy-speak.
+          </p>
+          <div class="takeaway-strip">
+            <div class="takeaway-pill"><strong>The Lock Behind Sin</strong><em>Ghurūr</em> (Book 30 of <em>Iḥyāʾ</em>) seals repentance by calling harshness “zeal” or estrangement “healing.”</div>
+            <div class="takeaway-pill"><strong>Parenting Without Limits</strong>Entitlement grows in the gap between love without limits and limits without love.</div>
+            <div class="takeaway-pill"><strong>The Third Script</strong>Between Hollywood reconciliation and cutting off aging parents lies steady, dignified presence before Allah.</div>
+          </div>
+        </div>
+
+        <div class="lecture-body" id="lecture-body-5" hidden>
+          <div class="two-col-prose">
+            <div class="study-box">
+              <h4>Parenting as Protecting Fiṭrah (Prophetic Model)</h4>
+              <ul>
+                <li><strong>Shepherd, Not Owner:</strong> Children arrive oriented toward Allah (<em>fiṭrah</em>); parents protect that gift rather than managing a child like an output project.</li>
+                <li><strong>Prophetic Standard:</strong> For 10 years, the Prophet ﷺ never said <em>“uff”</em> to young Anas ibn Mālik nor reproached his mistakes; he knelt into little Abū ʿUmayr’s grief over a dead sparrow. Luqmān taught humility tenderly (<em>yā bunayya</em>).</li>
+                <li><strong>Four Concrete Shifts:</strong> (1) Join their play on the floor without turning it educational; (2) Give 10 minutes/day per child with the phone in another room; (3) Listen to understand before correcting; (4) Apologize cleanly without a “but you made me” clause—and hold loving, consistent boundaries.</li>
+              </ul>
+            </div>
+
+            <div class="study-box">
+              <h4>Honoring Aging Parents Without Exemption Clauses</h4>
+              <ul>
+                <li><strong>Qur’an 17:23–24 &amp; 31:15:</strong> Commands <em>iḥsān</em>, forbidding even <em>“uff”</em>, demanding a noble tone (<button type="button" class="term-chip" data-term="qawlankariman">qawlan karīman</button>) and lowering the wing of humility—with zero condition on parents apologizing first. Honor (<em>iḥsān</em>) is mandatory; obedience in error is not.</li>
+                <li><strong>When Cutting Off Is Permitted:</strong> Only extreme threats to life, wealth, body, mental health, or religion—after a graded approach and scholarly counsel (e.g., shielding a spouse from ongoing abuse while maintaining your own filial duty).</li>
+                <li><strong>The Third Script:</strong> Visit an aging parent who still repeats old criticisms, name your grief honestly in private <em>muḥāsabah</em>, recite <em>Rabbi irḥamhumā</em> daily, and restore their elder wisdom role (<button type="button" class="term-chip" data-term="sahibalhikmah">ṣāḥib al-ḥikmah</button>) so they aren’t abandoned to six hours of TikTok.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout-cure">
+            <strong>Weekly Practice · Two Generational Assignments</strong>
+            <p>(1) As a parent/mentor: 10 phone-free minutes/day per child for 7 days, letting them lead. (2) As an adult child: perform one act of <em>iḥsān</em> toward an aging parent that your <em>nafs</em> has resisted (a longer call, a visit, sitting patiently through complaints) plus the Qur’an 17:24 <em>duʿāʾ</em>.</p>
+            <label class="practice-check-row">
+              <input type="checkbox" id="weekly-w5" onchange="toggleWeeklyCheck('w5', this.checked)">
+              <span>I practiced 10 phone-free child-led minutes or fulfilled one resisted act of kindness toward a parent with the Qur’anic <em>duʿāʾ</em>.</span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4: DIAGNOSTIC TABLES & PRACTICAL CURES -->
+  <section id="diagnostics">
+    <div class="section-header">
+      <span class="section-kicker">04 · Clinical Diagnostics &amp; Cures</span>
+      <h2 class="section-title">Diagnostic Tables Across All <em>Five Lectures</em></h2>
+      <p class="section-intro">
+        Structured side-by-side reference tables from the series. On phones, every row automatically stacks into a clean, readable card.
+      </p>
+    </div>
+
+    <div class="diagnostic-stack">
+
+      <!-- TABLE 1: Three States of Nafs -->
+      <div class="table-card" data-topics="all l1 cures">
+        <div class="table-card-head">
+          <h3 class="table-card-title">1. Three States of the Self (<em>Nafs</em>)</h3>
+          <span class="badge-emerald">Lecture 1</span>
+        </div>
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>State &amp; Arabic</th>
+              <th>Inner Voice Signature</th>
+              <th>Everyday Signal</th>
+              <th>Common Malfunction / Cure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="State &amp; Arabic"><strong>Commanding Self</strong><br><em>al-Nafs al-Ammārah</em></td>
+              <td data-label="Inner Voice Signature">“I couldn’t help it; it just happened.”</td>
+              <td data-label="Everyday Signal">45-minute unconscious scroll; snapping before breathing; reflex lie.</td>
+              <td data-label="Malfunction / Cure">Do not despair—goal is not erasing this layer, but noticing it calmly afterward to wake the observer.</td>
+            </tr>
+            <tr>
+              <td data-label="State &amp; Arabic"><strong>Self-Reproaching Self</strong><br><em>al-Nafs al-Lawwāmah</em></td>
+              <td data-label="Inner Voice Signature">“Part of me wanted to; part of me knew better.”</td>
+              <td data-label="Everyday Signal">Two voices debating inside; active conscience (Qur’an 75:2).</td>
+              <td data-label="Malfunction / Cure">Avoid <em>waswasah</em> (self-torture) &amp; policing others. Use nightly <em>muḥāsabah</em> + Prophetic <em>tawbah</em> without excuses.</td>
+            </tr>
+            <tr>
+              <td data-label="State &amp; Arabic"><strong>Self at Rest</strong><br><em>al-Nafs al-Muṭmaʾinnah</em></td>
+              <td data-label="Inner Voice Signature">Steady composure beneath difficulty.</td>
+              <td data-label="Everyday Signal">Praise does not inflate; criticism does not collapse your core.</td>
+              <td data-label="Malfunction / Cure">Not permanent in this life—visited briefly along <em>sulūk</em> via sustained remembrance and companionship.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TABLE 2: Seven Roots of Kibr -->
+      <div class="table-card" data-topics="all l2 cures">
+        <div class="table-card-head">
+          <h3 class="table-card-title">2. Al-Ghazālī’s Seven Roots of Pride (<em>Iḥyāʾ</em>, Book 29)</h3>
+          <span class="badge-emerald">Lecture 2</span>
+        </div>
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>Root (Soil)</th>
+              <th>Concrete Diagnostic Test</th>
+              <th>If Pride Is Operative</th>
+              <th>Prophetic Counter-Posture</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Root (Soil)"><strong>1. Knowledge</strong><br><em>ʿIlm</em></td>
+              <td data-label="Concrete Test">Someone with less formal training corrects you mid-sentence.</td>
+              <td data-label="If Operative">Half-second flash of irritation, condescension, or urge to cite credentials.</td>
+              <td data-label="Prophetic Posture">Accept truth from youth, women, and former slaves with genuine curiosity.</td>
+            </tr>
+            <tr>
+              <td data-label="Root (Soil)"><strong>2. Worship</strong><br><em>ʿIbādah</em></td>
+              <td data-label="Concrete Test">Scanning the masjid on Friday before conscious thought.</td>
+              <td data-label="If Operative">Silently ranking others by <em>ḥijāb</em>, <em>tarāwīḥ</em> attendance, or Arabic fluency.</td>
+              <td data-label="Prophetic Posture">Remember the dusty, overlooked believer whose oath Allah honors.</td>
+            </tr>
+            <tr>
+              <td data-label="Root (Soil)"><strong>3. Lineage &amp; Ethnicity</strong><br><em>Nasab</em></td>
+              <td data-label="Concrete Test">Hearing a stranger’s family name, country, or ethnic community.</td>
+              <td data-label="If Operative">Subtle upward or downward shift in respect or marriageability.</td>
+              <td data-label="Prophetic Posture">Farewell Sermon standard: no superiority except by <em>taqwā</em>.</td>
+            </tr>
+            <tr>
+              <td data-label="Root (Soil)"><strong>4. Beauty &amp; Polish</strong><br><em>Jamāl</em></td>
+              <td data-label="Concrete Test">Walking into a wedding, Eid dinner, or community gala.</td>
+              <td data-label="If Operative">Attention migrates to the polished/stylish and skips the plain or disabled.</td>
+              <td data-label="Prophetic Posture">Give the elderly woman, disabled, and poor the full attention given dignitaries.</td>
+            </tr>
+            <tr>
+              <td data-label="Root (Soil)"><strong>5. Wealth</strong><br><em>Māl</em></td>
+              <td data-label="Concrete Test">Learning in passing what someone earns, drives, or lives in.</td>
+              <td data-label="If Operative">Class-segregated dinner invites; warmth shifts with household income.</td>
+              <td data-label="Prophetic Posture">Sit with the poorest in Madīnah by preference, not merely obligation.</td>
+            </tr>
+            <tr>
+              <td data-label="Root (Soil)"><strong>6. Power &amp; Status</strong><br><em>Quwwah</em></td>
+              <td data-label="Concrete Test">Entering a room with a boss/chair vs. a room where you are senior.</td>
+              <td data-label="If Operative">Shrinking and performing before power; expanding and dismissing below.</td>
+              <td data-label="Prophetic Posture">Steady before Quraysh when powerless, and bowed low when ruling Arabia.</td>
+            </tr>
+            <tr>
+              <td data-label="Root (Soil)"><strong>7. Followers &amp; Network</strong><br><em>Atbāʿ</em></td>
+              <td data-label="Concrete Test">Standing alone at an event, or spotting a lonely newcomer/widow.</td>
+              <td data-label="If Operative">Panic at being seen alone; avoiding lonely people lest it reflect on you.</td>
+              <td data-label="Prophetic Posture">Initiate <em>salām</em> to strangers and children; never depend on crowd status.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TABLE 3: Five Heart Diseases in Marriage -->
+      <div class="table-card" data-topics="all l3 cures">
+        <div class="table-card-head">
+          <h3 class="table-card-title">3. Five Heart Diseases in Muslim Marriage</h3>
+          <span class="badge-emerald">Lecture 3</span>
+        </div>
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>Heart Disease</th>
+              <th>How It Appears at Home</th>
+              <th>Self-Audit Question</th>
+              <th>Targeted Cure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Heart Disease"><strong>Arrogance</strong><br><em>Kibr</em></td>
+              <td data-label="How It Appears">Refusing to apologize first; keeping a mental scoreboard; rejecting feedback from your spouse.</td>
+              <td data-label="Self-Audit Question">When did I last say “You were right, I was wrong” with no excuse attached?</td>
+              <td data-label="Targeted Cure">Apologize first without clauses; close and burn the scoreboard.</td>
+            </tr>
+            <tr>
+              <td data-label="Heart Disease"><strong>Envy</strong><br><em>Ḥasad</em></td>
+              <td data-label="How It Appears">Comparing your marriage to curated feeds; “gender wars” resentment; contracting when spouse succeeds.</td>
+              <td data-label="Self-Audit Question">Do I envy my spouse’s social/work freedom or compare us to staged couples?</td>
+              <td data-label="Targeted Cure">Name unseen blessings nightly; wish for your spouse what you wish for yourself.</td>
+            </tr>
+            <tr>
+              <td data-label="Heart Disease"><strong>Showing Off</strong><br><em>Riyāʾ</em></td>
+              <td data-label="How It Appears">Warm and generous in the masjid, cold or disconnected behind closed doors; zero vulnerability.</td>
+              <td data-label="Self-Audit Question">Would my spouse recognize the version of me my community praises?</td>
+              <td data-label="Targeted Cure">Drop the audience performance; practice small hidden worship and honest fatigue.</td>
+            </tr>
+            <tr>
+              <td data-label="Heart Disease"><strong>Anger &amp; Resentment</strong><br><em>Ghaḍab &amp; Ḥiqd</em></td>
+              <td data-label="How It Appears">Dropping normal restraint at home; opening a 10-year archive of past hurts during dish arguments.</td>
+              <td data-label="Self-Audit Question">Which old grievance do I still guard as “historical accuracy”?</td>
+              <td data-label="Targeted Cure">Prophetic resets (sit/lie down, silence, <em>wuḍūʾ</em>) + deliberate forgiveness before Allah.</td>
+            </tr>
+            <tr>
+              <td data-label="Heart Disease"><strong>Self-Admiration</strong><br><em>ʿUjb</em></td>
+              <td data-label="How It Appears">Quiet certainty that you are the more pious, patient, or reasonable spouse carrying the relationship.</td>
+              <td data-label="Self-Audit Question">Did I listen to this section thinking mostly about what my spouse needs to fix?</td>
+              <td data-label="Targeted Cure">Redirect 100% of diagnostic attention inward (Qur’an 53:32).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TABLE 4: Screen Addiction & Substitutions -->
+      <div class="table-card" data-topics="all l4 cures">
+        <div class="table-card-head">
+          <h3 class="table-card-title">4. Screen Addiction Profiles &amp; <em>Takhliyah / Taḥliyah</em> Substitutions</h3>
+          <span class="badge-emerald">Lecture 4</span>
+        </div>
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>Life Stage / Moment</th>
+              <th>What the Screen Is Numbing</th>
+              <th>Failed “Removal Only” Mistake</th>
+              <th>Cultivated Replacement (<em>Taḥliyah</em>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Life Stage / Moment"><strong>Infant &amp; Toddler</strong><br>Tablet Pacifier</td>
+              <td data-label="What It Numbs">Ordinary boredom/distress while an isolated parent cooks exhausted.</td>
+              <td data-label="Failed Mistake">Removing the tablet without any live voice, play, or support.</td>
+              <td data-label="Cultivated Replacement">Live facial responsiveness, shared floor play, and communal help so neural empathy forms.</td>
+            </tr>
+            <tr>
+              <td data-label="Life Stage / Moment"><strong>Working Adult</strong><br>Evening “Decompression”</td>
+              <td data-label="What It Numbs">Dissociation from work strain, marital tension, or spiritual emptiness.</td>
+              <td data-label="Failed Mistake">Declaring a “phone-free Sunday” while staring blankly at the living room wall.</td>
+              <td data-label="Cultivated Replacement">Pre-planned <em>rāḥah</em>: outdoors prayer, slow cooking, visits, archery, swimming, walking.</td>
+            </tr>
+            <tr>
+              <td data-label="Life Stage / Moment"><strong>Young Adult</strong><br>Compulsive Pornography</td>
+              <td data-label="What It Numbs">Loneliness, marital pain, or inadequacy—locked tight by <em>waswasah</em> shame loops.</td>
+              <td data-label="Failed Mistake">Site blockers &amp; solo willpower with zero emotional or communal outlet.</td>
+              <td data-label="Cultivated Replacement">Diagnose the underlying trigger (anxiety, loneliness), build honest companionship, walk/call a trusted friend at night.</td>
+            </tr>
+            <tr>
+              <td data-label="Life Stage / Moment"><strong>The Elder</strong><br>6 Hours/Day on Feeds</td>
+              <td data-label="What It Numbs">Loss of respected family role in nuclear homes celebrating only youth.</td>
+              <td data-label="Failed Mistake">Leaving elders parked quietly in a corner with a tablet.</td>
+              <td data-label="Cultivated Replacement">Restore them as <em>ṣāḥib al-ḥikmah</em>—asking counsel, connecting grandchildren, protecting final years for Qur’an.</td>
+            </tr>
+            <tr>
+              <td data-label="Life Stage / Moment"><strong>Daily Micro-Windows</strong><br>Bed · Queue · Commute</td>
+              <td data-label="What It Numbs">10 minutes of unstimulated silence or mild waiting-room boredom.</td>
+              <td data-label="Failed Mistake">Putting the phone in your pocket with empty hands and nothing planned.</td>
+              <td data-label="Cultivated Replacement">Morning: 5 min paper Qur’an. Commute: audio Qur’an or calling a relative. Queue: <em>dhikr</em> or pocket chess. Bed: <em>istighfār</em> &amp; sleep <em>duʿāʾ</em>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TABLE 5: Family Ghurur vs Prophetic Posture -->
+      <div class="table-card" data-topics="all l5 cures">
+        <div class="table-card-head">
+          <h3 class="table-card-title">5. Family Self-Delusion (<em>Ghurūr</em>) vs. Prophetic Posture</h3>
+          <span class="badge-emerald">Lecture 5</span>
+        </div>
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Common Excuse Wearing Virtue’s Clothes</th>
+              <th>Which <em>Ghurūr</em> Tests It Fails</th>
+              <th>Prophetic Replacement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Role"><strong>Parent</strong></td>
+              <td data-label="Excuse">“I sacrificed everything; you owe me” / “Harshness is the Sunnah.”</td>
+              <td data-label="Tests Failed">Spares discomfort of patience; places parent above child’s valid voice.</td>
+              <td data-label="Prophetic Replacement">10 years with Anas without saying <em>“uff”</em>; apologize cleanly when wrong without a “but.”</td>
+            </tr>
+            <tr>
+              <td data-label="Role"><strong>Parent</strong></td>
+              <td data-label="Excuse">“Permissive gentle parenting—never say no, validate every outburst.”</td>
+              <td data-label="Tests Failed">Test 1 (Avoids discomfort of holding a boundary against a crying child).</td>
+              <td data-label="Prophetic Replacement">Hold a firm, calm “no” with warm, loving hands—preventing entitlement.</td>
+            </tr>
+            <tr>
+              <td data-label="Role"><strong>Parent</strong></td>
+              <td data-label="Excuse">“Achievement manager” (tracking every hour of grades &amp; <em>ḥifẓ</em>) or cousin comparisons.</td>
+              <td data-label="Tests Failed">Spares simply being with a non-producing child; breeds Imposter Syndrome &amp; <em>ḥasad</em>.</td>
+              <td data-label="Prophetic Replacement">10 phone-free minutes/day per child on the floor; kneel into their small world (Abū ʿUmayr’s bird).</td>
+            </tr>
+            <tr>
+              <td data-label="Role"><strong>Adult Child</strong></td>
+              <td data-label="Excuse">“I’m cutting off my toxic parent to protect my peace / I’ll reconnect once I’ve healed.”</td>
+              <td data-label="Tests Failed">All 3: spares sitting with a difficult elder, lifts an ongoing duty, elevates self as “the healed one.”</td>
+              <td data-label="Prophetic Replacement">The Third Script: separate obligation from feelings; visit/call with <em>qawlan karīman</em>, process pain in <em>muḥāsabah</em>, recite Qur’an 17:24.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 5: INTERACTIVE 3-TEST GHURUR SELF-AUDIT -->
+  <section id="ghurur-audit" class="audit-section" data-topics="all l5 cures">
+    <div class="section-header section-header-flush">
+      <span class="section-kicker">05 · Interactive Diagnostic Tool (Lecture 5)</span>
+      <h2 class="section-title">The Three-Test <em>Ghurūr</em> Self-Audit</h2>
+      <p class="section-intro">
+        Self-delusion (<button type="button" class="term-chip" data-term="ghurur">ghurūr</button>) rarely looks like sin—it disguises avoidance as piety or therapy-speak. Pick a scenario or write your own decision, then check the boxes honestly. All checkboxes begin blank until you select them.
+      </p>
+    </div>
+
+    <div class="audit-grid">
+      <div class="audit-form-card">
+        <div class="field-group">
+          <label class="field-label" for="ghurur-preset-select">1. Load a Lecture Scenario (or write your own below)</label>
+          <select id="ghurur-preset-select" class="field-select" onchange="applyGhururPreset(this.value)">
+            <option value="custom">— Choose a realistic scenario or keep blank to write your own —</option>
+            <option value="masjid">Skipping the masjid because “the community is full of hypocrites”</option>
+            <option value="estrangement">Cutting off an aging critical parent “to protect my peace”</option>
+            <option value="healing">“I will reconnect with my parents only once I have fully healed”</option>
+            <option value="permissive">Never saying “no” to a crying child under permissive gentle parenting</option>
+            <option value="manager">Managing every hour of a child’s grades &amp; ḥifẓ while never playing</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="ghurur-story-input">2. Describe the Inner Story or Excuse You Are Examining</label>
+          <textarea id="ghurur-story-input" class="field-textarea" placeholder="Example: I am stepping back from a family obligation because it feels draining and I need to protect my peace…" oninput="updateGhururStory(this.value)"></textarea>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">3. Run Al-Ghazālī’s Three Core Tests (Start Unchecked)</span>
+          <div class="audit-check-list">
+            <label class="audit-check-item">
+              <input type="checkbox" id="audit-t1" onchange="updateGhururAudit()">
+              <span class="audit-check-copy">
+                <strong>Test 1 · Does it spare me discomfort?</strong>
+                <span>The “virtuous” option turns out to be the comfortable one—sparing me awkwardness, sitting with complaint, or holding a hard boundary.</span>
+              </span>
+            </label>
+            <label class="audit-check-item">
+              <input type="checkbox" id="audit-t2" onchange="updateGhururAudit()">
+              <span class="audit-check-copy">
+                <strong>Test 2 · Does it offer the easy way out?</strong>
+                <span>One clean decision lifts an ongoing duty or conversation using a plausible spiritual or psychological reason.</span>
+              </span>
+            </label>
+            <label class="audit-check-item">
+              <input type="checkbox" id="audit-t3" onchange="updateGhururAudit()">
+              <span class="audit-check-copy">
+                <strong>Test 3 · Does the story end with me above the other?</strong>
+                <span>I emerge as the more pious, more self-aware, more healed, or more wronged party on top.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">4. Two Extra Red Flags from Book 30 of Al-Ghazālī</span>
+          <div class="audit-check-list">
+            <label class="audit-check-item">
+              <input type="checkbox" id="audit-g1" onchange="updateGhururAudit()">
+              <span class="audit-check-copy">
+                <strong>Unexamined Certainty</strong>
+                <span>I feel completely certain I am right, with none of the trembling unease a humble heart carries around heavy family decisions.</span>
+              </span>
+            </label>
+            <label class="audit-check-item">
+              <input type="checkbox" id="audit-g2" onchange="updateGhururAudit()">
+              <span class="audit-check-copy">
+                <strong>Immediate Lightness / Relief</strong>
+                <span>Dropping the obligation produced a sudden rush of relief—which the <em>nafs</em> mistakes for spiritual confirmation.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <button type="button" class="btn-pill" onclick="resetGhururAudit()">Clear All Audit Boxes</button>
+        </div>
+      </div>
+
+      <aside class="audit-result-card" aria-live="polite">
+        <span class="badge-brass">Live Diagnostic Readout</span>
+        <div class="score-readout">
+          <span class="score-num" id="audit-score-display">0 / 3</span>
+          <span>Core <em>Ghurūr</em> Tests Triggered</span>
+        </div>
+        <div id="audit-extra-count" class="audit-meta-note">
+          0 / 2 Al-Ghazālī warning signs checked
+        </div>
+        <div id="audit-status-box" class="audit-status-banner status-clear">
+          <strong>Blank Slate — Ready for Audit</strong>
+          <p class="status-detail-copy">Check any tests above that accurately describe your inner narrative. Note: If genuine abuse or danger to life, body, mind, wealth, or faith is present, seek trustworthy scholarly and clinical counsel rather than using this audit to remain in harm.</p>
+        </div>
+        <div class="detail-subbox" id="audit-preset-note" hidden>
+          <strong>Lecture Case Context</strong>
+          <span id="audit-preset-note-text"></span>
+        </div>
+        <div class="detail-subbox">
+          <strong>Prophetic Antidote</strong>
+          <span>Separate honest pain (named privately in <em>muḥāsabah</em>) from exiting duty. Keep what hurts on the table if Allah placed the covenant on you, and seek truth-telling <em>ṣuḥbah</em>.</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 6: COMPLETE ARABIC-ENGLISH LEXICON -->
+  <section id="lexicon">
+    <div class="section-header">
+      <span class="section-kicker">06 · Complete Vocabulary Reference</span>
+      <h2 class="section-title">Arabic–English <em>Lexicon</em></h2>
+      <p class="section-intro">
+        Every classical term taught across the five-lecture series—paired with plain-English leads, Arabic script, and its clinical role. Active topic filters automatically narrow this list.
+      </p>
+    </div>
+
+    <div class="lexicon-controls">
+      <div class="field-group">
+        <label class="field-label" for="lexicon-search">Search Terms (English, Arabic transliteration, or concept)</label>
+        <input type="search" id="lexicon-search" class="field-input" placeholder="Search e.g. pride, imposter, qalb, muhasabah, ghurur…" oninput="filterLexicon()">
+      </div>
+      <div class="view-actions">
+        <button type="button" class="btn-pill" onclick="clearLexiconSearch()">Clear Search</button>
+      </div>
+    </div>
+
+    <div class="lexicon-grid" id="lexicon-grid"></div>
+    <div class="lex-empty" id="lexicon-empty" hidden>
+      <strong>No matching terms found</strong>
+      <p class="empty-copy">Try clearing the search box or switching the active topic filter back to All Topics.</p>
+      <button type="button" class="btn-pill is-primary" onclick="resetAllFiltersAndSearch()">Reset Filters &amp; Search</button>
+    </div>
+  </section>
+
+  <!-- FOOTER / SOURCE ATTRIBUTION -->
+  <footer class="page-footer">
+    <strong>Source &amp; Attribution</strong>
+    <span>
+      Synthesized from the five-lecture ʿIlm al-Nafs (Islamic Psychology) series delivered by Dr. Francesca Bocca-Aldaqre at MAPS Nafs Center (June–November 2026), drawing upon classical works including Imam al-Ghazālī’s <em>Iḥyāʾ ʿUlūm al-Dīn</em> (Books 29 &amp; 30), Ibn al-Qayyim’s <em>Kitāb al-Rūḥ</em> and <em>Madārij al-Sālikīn</em>, al-Harawī, al-Muḥāsibī, and Imam al-Mawlūd’s <em>Maṭharat al-Qulūb</em>.
+    </span>
+    <span>
+      Educational study guide only—not clinical therapy, medical diagnosis, or formal religious ruling (<em>fatwā</em>).
+    </span>
+  </footer>
+
+</main>
+
+<!-- FLOATING TERM DEFINITION POPOVER -->
+<div id="term-popover" class="term-popover" role="dialog" aria-labelledby="popover-title" hidden>
+  <div class="term-popover-head">
+    <div>
+      <span class="arch-plain" id="popover-plain">Plain English</span>
+      <h4 class="term-popover-title" id="popover-title">Term</h4>
+    </div>
+    <button type="button" class="term-popover-close" aria-label="Close definition" onclick="closeTermPopover()">×</button>
+  </div>
+  <p class="term-popover-body" id="popover-body"></p>
+  <div class="term-popover-foot">
+    <span class="badge-emerald" id="popover-lecture">Lecture</span>
+    <button type="button" class="term-popover-link" onclick="jumpToTermInLexicon()">View in Lexicon →</button>
+  </div>
+</div>
+
+<api-shim></api-shim>
+
+<script>
+const TOPIC_LABELS = {
+  all: `All Topics`,
+  l1: `L1: Soul Anatomy & States`,
+  l2: `L2: Pride & Imposter Syndrome`,
+  l3: `L3: Marriage & Heart Diseases`,
+  l4: `L4: Screens & Habit Rewiring`,
+  l5: `L5: Parenting, Elders & Ghurūr`,
+  cures: `Practical Cures & Audits`
+};
+
+const CONCEPT_NODES = {
+  anatomy: {
+    title: `Anatomy of the Soul`,
+    lectureBadge: `Lecture 1`,
+    arabicBadge: `Nafs · Qalb · Rūḥ · Fiṭrah`,
+    filterTopic: `l1`,
+    jumpId: `anatomy`,
+    summary: `Islamic psychology distinguishes four real faculties: the Nafs (the self that wants), the Qalb (the heart that perceives truth—not feelings), the Rūḥ (the indestructible breath from Allah), and the Fiṭrah (the original indestructible orientation toward truth).`,
+    insight: `Because the Qalb is an organ of perception rather than sentiment, heart diseases literally distort how you read reality, your spouse, and yourself.`,
+    connections: [`states`, `kibr`, `cures`]
+  },
+  states: {
+    title: `Three States of the Self`,
+    lectureBadge: `Lecture 1`,
+    arabicBadge: `Ammārah · Lawwāmah · Muṭmaʾinnah`,
+    filterTopic: `l1`,
+    jumpId: `lecture-1`,
+    summary: `Depending on training, the Nafs operates in three Qur’anic states: Ammārah (commanding urge with no observer), Lawwāmah (two inner voices debating—where real spiritual work happens), and Muṭmaʾinnah (steadiness untouched by praise or blame).`,
+    insight: `Living inside inner conflict (Lawwāmah) is not collapse—it is the workshop that opens the door of repentance (Tawbah) when excuses stop.`,
+    connections: [`anatomy`, `screens`, `cures`]
+  },
+  kibr: {
+    title: `Pride & Imposter Syndrome`,
+    lectureBadge: `Lecture 2`,
+    arabicBadge: `Kibr (Manifest & Hidden)`,
+    filterTopic: `l2`,
+    jumpId: `lecture-2`,
+    summary: `Loud arrogance and chronic imposter syndrome (“Am I good enough?”) share one root: placing the self at the center of the universe instead of Allah. Al-Ghazālī maps seven soils of pride: knowledge, worship, lineage, beauty, wealth, power, and followers.`,
+    insight: `Self-esteem affirmations (“tell yourself you are enough”) keep the self on the throne. The Prophetic cure replaces “Am I enough?” with “What is the next right action Allah asks of me?”`,
+    connections: [`anatomy`, `marriage`, `ghurur`, `cures`]
+  },
+  marriage: {
+    title: `Marriage as Heart Mirror`,
+    lectureBadge: `Lecture 3`,
+    arabicBadge: `Mīthāq · Sakīnah · 5 Diseases`,
+    filterTopic: `l3`,
+    jumpId: `lecture-3`,
+    summary: `Qur’an 4:21 gives marriage the same solemn covenant weight (Mīthāq Ghalīẓ) as the covenant of prophecy. Sustained intimacy acts like fire testing gold—exposing Kibr, Ḥasad, Riyāʾ, Ghaḍab/Ḥiqd, and ʿUjb that solitary life can conceal.`,
+    insight: `Your spouse is your fellow traveler, not your therapist. Throw away the internal scoreboard, apologize first without clauses, and restore same-gender community circles.`,
+    connections: [`kibr`, `screens`, `ghurur`, `cures`]
+  },
+  screens: {
+    title: `Screens & Untrained Desire`,
+    lectureBadge: `Lecture 4`,
+    arabicBadge: `Ghaflah · Lahw · Hawā`,
+    filterTopic: `l4`,
+    jumpId: `lecture-4`,
+    summary: `Dopamine spikes at unpredictable anticipation, not pleasure. Algorithms remove all traditional friction—feeding Nafs al-Ammārah across four stages: tablet-pacified toddlers, “decompressing” adults, shame-trapped young people, and isolated elders.`,
+    insight: `There is no neutral scrolling and humans are not boilers needing “decompression.” Real rest (Rāḥah) shares the root of Rūḥ and nourishes the soul.`,
+    connections: [`states`, `marriage`, `takhliyah`, `ghurur`]
+  },
+  takhliyah: {
+    title: `Removal & Cultivation`,
+    lectureBadge: `Lecture 4`,
+    arabicBadge: `Takhliyah + Taḥliyah`,
+    filterTopic: `l4`,
+    jumpId: `diagnostics`,
+    summary: `Digital detoxes that merely lock phones away fail within 48 hours because the untrained Nafs panics in an empty vacuum. Classical habit change pairs removal (Takhliyah) with deliberate, pre-planned substitution (Taḥliyah), mirroring Madīnah’s gradual prohibition of wine.`,
+    insight: `Replace specific triggers—morning wake-up, commute, waiting rooms, and bedtime—with paper Qur’an, Dhikr, present play, or calling a loved one.`,
+    connections: [`screens`, `cures`]
+  },
+  ghurur: {
+    title: `Self-Delusion in Families`,
+    lectureBadge: `Lecture 5`,
+    arabicBadge: `Ghurūr · Iḥsān · 3 Tests`,
+    filterTopic: `l5`,
+    jumpId: `ghurur-audit`,
+    summary: `Book 30 of Iḥyāʾ follows Book 29 for a reason: Kibr is the disease, and Ghurūr is the lock that disguises sin as virtue or therapy-speak (“protecting my peace,” “healing excuses duty”). It drives both permissive/achievement parenting and cutting off difficult aging parents.`,
+    insight: `Run the 3-test audit on any family excuse: Does it spare discomfort? Offer an easy exit? Place me above the other?`,
+    connections: [`kibr`, `marriage`, `screens`, `cures`]
+  },
+  cures: {
+    title: `Prophetic Cure & Companionship`,
+    lectureBadge: `All 5 Lectures`,
+    arabicBadge: `Tawāḍuʿ · Muḥāsabah · Ṣuḥbah`,
+    filterTopic: `cures`,
+    jumpId: `lecture-1`,
+    summary: `The series converges on three enduring tools: nightly written Muḥāsabah (self-accounting without excuses), deliberate Tawāḍuʿ (self-lowering acts modeled on the Prophet ﷺ), and Ṣuḥbah (truth-telling companionship that exposes blind spots).`,
+    insight: `Spiritual healing is generational: what we clear in our own Qalb is not passed down to our children, and how we honor aging parents is what our children learn to do for us.`,
+    connections: [`anatomy`, `states`, `kibr`, `takhliyah`, `ghurur`]
+  }
+};
+
+const LEXICON_TERMS = [
+  { id: `ilm_al_nafs`, plain: `Science of the Soul`, translit: `ʿIlm al-Nafs`, arabic: `عِلْم النَّفْس`, lecture: `L1`, topics: [`all`, `l1`], def: `The 13-century Islamic psychological tradition mapping the soul’s anatomy, heart diseases, and clinical cures.` },
+  { id: `nafs`, plain: `The Self That Wants`, translit: `Nafs`, arabic: `نَفْس`, lecture: `L1`, topics: [`all`, `l1`], def: `Etymologically tied to breath (nafas); the part of you speaking first-person wants (“I deserve, I want”). Trainable, not inherently evil.` },
+  { id: `qalb`, plain: `The Heart That Perceives`, translit: `Qalb`, arabic: `قَلْب`, lecture: `L1`, topics: [`all`, `l1`], def: `Not sentiment or emotions, but the organ of inner perception that turns rapidly and sees reality clearly when healthy.` },
+  { id: `ruh`, plain: `The Breath from God`, translit: `Rūḥ`, arabic: `رُوح`, lecture: `L1`, topics: [`all`, `l1`], def: `The indestructible dimension directly from Allah’s command (Q 17:85). Its channel to the heart is nourished by Qur’an, prayer, and dhikr.` },
+  { id: `fitrah`, plain: `Original Orientation`, translit: `Fiṭrah`, arabic: `فِطْرَة`, lecture: `L1`, topics: [`all`, `l1`, `l5`], def: `Every human’s indestructible inborn inclination toward truth and Allah; parents protect and water it rather than installing something foreign.` },
+  { id: `ammara`, plain: `The Commanding Self`, translit: `al-Nafs al-Ammārah`, arabic: `النَّفْس الأَمَّارَة`, lecture: `L1`, topics: [`all`, `l1`, `l4`], def: `First state of the self (Q 12:53), where urge fills the entire field with no inner observer (“I couldn’t help it”).` },
+  { id: `lawwama`, plain: `Self-Reproaching Self`, translit: `al-Nafs al-Lawwāmah`, arabic: `النَّفْس اللَّوَّامَة`, lecture: `L1`, topics: [`all`, `l1`], def: `Second state (Q 75:2), where two voices coexist—desire and conscience. The active workshop of accountability and return.` },
+  { id: `mutmainnah`, plain: `The Self at Rest`, translit: `al-Nafs al-Muṭmaʾinnah`, arabic: `النَّفْس المُطْمَئِنَّة`, lecture: `L1`, topics: [`all`, `l1`], def: `Third state (Q 89:27): steadiness under hardship where neither praise inflates nor criticism shatters.` },
+  { id: `waswasah`, plain: `Obsessive Whispering`, translit: `Waswasah`, arabic: `وَسْوَسَة`, lecture: `L1 · L4`, topics: [`all`, `l1`, `l4`], def: `Satanic or scrupulous whispering that turns conscience into self-torture or convinces an addicted person they are beyond redemption.` },
+  { id: `muhasabah`, plain: `Nightly Self-Accounting`, translit: `Muḥāsabah`, arabic: `مُحَاسَبَة`, lecture: `All · L1`, topics: [`all`, `l1`, `cures`], def: `Five minutes in writing before sleep auditing what pleased Allah, what displeased Him, and where you are unsure—without excuses.` },
+  { id: `tawbah`, plain: `Repentance & Return`, translit: `Tawbah`, arabic: `تَوْبَة`, lecture: `L1 · L5`, topics: [`all`, `l1`, `cures`], def: `Taking full responsibility without excuses (Prophetic mode of Ādam and Yūnus) and turning back to Allah.` },
+  { id: `suluk`, plain: `The Inner Journey`, translit: `Sulūk`, arabic: `سُلُوك`, lecture: `L1`, topics: [`all`, `l1`, `cures`], def: `Walking the structured path of inner purification over a lifetime; the traveler is a sālik.` },
+  { id: `ghaflah`, plain: `Heedlessness`, translit: `Ghaflah`, arabic: `غَفْلَة`, lecture: `L1 · L4`, topics: [`all`, `l1`, `l4`], def: `Running on spiritual autopilot—asleep to your own heart’s condition; passively fueled by endless scrolling.` },
+  { id: `yaqzah`, plain: `Awakening`, translit: `Yaqẓah`, arabic: `يَقَظَة`, lecture: `L1`, topics: [`all`, `l1`], def: `The first stirring out of heedlessness when the heart wakes up and notices there is inner work to do.` },
+  { id: `tazkiyah`, plain: `Purification of the Self`, translit: `Tazkiyah`, arabic: `تَزْكِيَة`, lecture: `L1`, topics: [`all`, `l1`, `cures`], def: `Systematic treatment of heart diseases (Q 91:9–10); named by the Qur’an as the true measure of human success.` },
+  { id: `wilayah`, plain: `Closeness to Allah`, translit: `Wilāyah`, arabic: `وِلَايَة`, lecture: `L1`, topics: [`all`, `l1`], def: `The destination of sulūk: enduring intimacy and nearness to Allah through sustained devotion.` },
+  { id: `suhbah`, plain: `Truth-Telling Companionship`, translit: `Ṣuḥbah`, arabic: `صُحْبَة`, lecture: `All`, topics: [`all`, `l1`, `l2`, `l3`, `l4`, `cures`], def: `Walking alongside grounded friends, same-gender circles, or teachers who tell you the truth about your blind spots.` },
+  { id: `kibr`, plain: `Arrogance & Self-Centrality`, translit: `Kibr`, arabic: `كِبْر`, lecture: `L2 · L3`, topics: [`all`, `l2`, `l3`], def: `Rejecting truth and looking down on people (Ṣaḥīḥ Muslim). Appears both as loud pride and hidden imposter syndrome (“Am I enough?”).` },
+  { id: `tawadu`, plain: `Grounded Humility`, translit: `Tawāḍuʿ`, arabic: `تَوَاضُع`, lecture: `L2 · L5`, topics: [`all`, `l2`, `l5`, `cures`], def: `Accepting your true station as Allah’s servant made of clay—neither superior nor inferior—freeing you from keeping score.` },
+  { id: `ilm`, plain: `Knowledge (Root 1 of Kibr)`, translit: `ʿIlm`, arabic: `عِلْم`, lecture: `L2`, topics: [`all`, `l2`], def: `First of Al-Ghazālī’s seven roots of pride: feeling superior or irritated when corrected by someone with less credential.` },
+  { id: `ibadah`, plain: `Worship (Root 2 of Kibr)`, translit: `ʿIbādah`, arabic: `عِبَادَة`, lecture: `L2`, topics: [`all`, `l2`], def: `Second root of pride: silently ranking other Muslims in the masjid by outward religious markers.` },
+  { id: `nasab`, plain: `Lineage (Root 3 of Kibr)`, translit: `Nasab`, arabic: `نَسَب`, lecture: `L2`, topics: [`all`, `l2`], def: `Third root of pride: adjusting respect or marriageability based on family name, ethnicity, or country.` },
+  { id: `jamal`, plain: `Beauty (Root 4 of Kibr)`, translit: `Jamāl`, arabic: `جَمَال`, lecture: `L2`, topics: [`all`, `l2`], def: `Fourth root of pride: directing warmth and social attention only toward polished, attractive appearance.` },
+  { id: `mal`, plain: `Wealth (Root 5 of Kibr)`, translit: `Māl`, arabic: `مَال`, lecture: `L2`, topics: [`all`, `l2`], def: `Fifth root of pride: class-stratified social circles and shifting warmth when learning someone’s income.` },
+  { id: `quwwah`, plain: `Power (Root 6 of Kibr)`, translit: `Quwwah`, arabic: `قُوَّة`, lecture: `L2`, topics: [`all`, `l2`], def: `Sixth root of pride: shrinking before bosses/chairs and expanding dismissively over subordinates.` },
+  { id: `atba`, plain: `Followers (Root 7 of Kibr)`, translit: `Atbāʿ`, arabic: `أَتْبَاع`, lecture: `L2`, topics: [`all`, `l2`], def: `Seventh root of pride: tying self-worth to follower counts, social networks, or avoiding lonely newcomers.` },
+  { id: `mithaq`, plain: `Solemn Covenant`, translit: `Mīthāq Ghalīẓ`, arabic: `مِيثَاق غَلِيظ`, lecture: `L3`, topics: [`all`, `l3`], def: `Qur’an 4:21’s term for the marriage contract—carrying the same sacred weight as the covenant with the prophets.` },
+  { id: `sakinah`, plain: `Tranquility`, translit: `Sakīnah`, arabic: `سَكِينَة`, lecture: `L3`, topics: [`all`, `l3`], def: `Heart-level peace (Q 30:21), sharing its root with home (sakan); enters only a heart oriented toward Allah.` },
+  { id: `mawaddah`, plain: `Active Affection`, translit: `Mawaddah`, arabic: `مَوَدَّة`, lecture: `L3`, topics: [`all`, `l3`], def: `Cultivated warmth and goodwill between spouses named in Qur’an 30:21.` },
+  { id: `rahmah`, plain: `Mercy`, translit: `Raḥmah`, arabic: `رَحْمَة`, lecture: `L3 · L5`, topics: [`all`, `l3`, `l5`], def: `Deep compassion sustained over decades of marital and family hardship.` },
+  { id: `fitnah`, plain: `Testing Fire`, translit: `Fitnah`, arabic: `فِتْنَة`, lecture: `L3`, topics: [`all`, `l3`], def: `Like refining gold in heat (Q 64:14–15), marriage applies sustained heat that reveals what lies inside each heart.` },
+  { id: `hasad`, plain: `Envy`, translit: `Ḥasad`, arabic: `حَسَد`, lecture: `L3 · L5`, topics: [`all`, `l3`, `l5`], def: `Comparing your marriage to curated feeds, resenting a spouse’s freedom, or contracting at their success; also transmitted by comparing children.` },
+  { id: `riya`, plain: `Performing for Audience`, translit: `Riyāʾ`, arabic: `رِيَاء`, lecture: `L3`, topics: [`all`, `l3`], def: `Maintaining a gleaming public image as a pious couple or spouse while living coldly behind closed doors.` },
+  { id: `ghadab`, plain: `Unrestrained Anger`, translit: `Ghaḍab`, arabic: `غَضَب`, lecture: `L3`, topics: [`all`, `l3`], def: `Dropping normal restraint at home to shout or attack character; treated physically via posture change, silence, and wuḍūʾ.` },
+  { id: `hiqd`, plain: `Settled Resentment`, translit: `Ḥiqd`, arabic: `حِقْد`, lecture: `L3`, topics: [`all`, `l3`], def: `An internal multi-year archive of past hurts guarded as “historical accuracy” until deliberately forgiven.` },
+  { id: `ujb`, plain: `Self-Admiration`, translit: `ʿUjb`, arabic: `عُجْب`, lecture: `L3`, topics: [`all`, `l3`], def: `Quiet inner certainty that you are the better Muslim or more reasonable spouse, exempting yourself from blame (Q 53:32).` },
+  { id: `hakam`, plain: `Family Arbiter`, translit: `Ḥakam`, arabic: `حَكَم`, lecture: `L3 · L5`, topics: [`all`, `l3`, `l5`], def: `Knowledgeable, unbiased mediator prescribed in Qur’an 4:35 when a marriage or family faces severe crisis.` },
+  { id: `rahah`, plain: `Soul-Nourishing Rest`, translit: `Rāḥah`, arabic: `رَاحَة`, lecture: `L4`, topics: [`all`, `l4`, `cures`], def: `True rest (sharing the root of rūḥ): restorative Sunnah activities that return you whole, unlike numbing screen “decompression.”` },
+  { id: `tafakkur`, plain: `Contemplation of Creation`, translit: `Tafakkur`, arabic: `تَفَكُّر`, lecture: `L4`, topics: [`all`, `l4`, `cures`], def: `Restorative reflection outdoors or in quiet stillness as an act of worship.` },
+  { id: `lahw`, plain: `Distracting Amusement`, translit: `Lahw`, arabic: `لَهْو`, lecture: `L4`, topics: [`all`, `l4`], def: `Misordered entertainment that pulls the heart away from what matters (Qur’an 62:11).` },
+  { id: `hawa`, plain: `Ungoverned Appetite`, translit: `Hawā`, arabic: `هَوَى`, lecture: `L4`, topics: [`all`, `l4`], def: `Desire following its own pull without guidance—systematically mapped and served on demand by social algorithms.` },
+  { id: `takhliyah`, plain: `Removal of Harm`, translit: `Takhliyah`, arabic: `تَخْلِيَة`, lecture: `L4`, topics: [`all`, `l4`, `cures`], def: `Emptying harmful habits; fails if done alone without simultaneously cultivating positive substitutes.` },
+  { id: `tahliyah`, plain: `Cultivation of Virtue`, translit: `Taḥliyah`, arabic: `تَحْلِيَة`, lecture: `L4`, topics: [`all`, `l4`, `cures`], def: `Filling the vacated moment with pre-planned worship, craft, play, and live community.` },
+  { id: `dhikr`, plain: `Remembrance of Allah`, translit: `Dhikr`, arabic: `ذِكْر`, lecture: `L1 · L4`, topics: [`all`, `l1`, `l4`, `cures`], def: `Regular remembrance that feeds the rūḥ and reclaims micro-moments like queues and commutes.` },
+  { id: `sahibalhikmah`, plain: `Elder Holder of Wisdom`, translit: `Ṣāḥib al-Ḥikmah`, arabic: `صَاحِب الحِكْمَة`, lecture: `L4 · L5`, topics: [`all`, `l4`, `l5`], def: `The respected community/family role of grandparents as counselors and teachers, lost when elders are isolated on feeds.` },
+  { id: `ghurur`, plain: `Self-Delusion`, translit: `Ghurūr`, arabic: `غُرُور`, lecture: `L5`, topics: [`all`, `l5`, `cures`], def: `Book 30 of Iḥyāʾ: the nafs satisfied with itself on a false basis, making sin feel like virtue or therapy-speak.` },
+  { id: `ihsan`, plain: `Excellence & Tender Honor`, translit: `Iḥsān`, arabic: `إِحْسَان`, lecture: `L5`, topics: [`all`, `l5`, `cures`], def: `Unconditional kindness and care owed to aging parents (Q 17:23–24) and shown toward children without harshness.` },
+  { id: `qawlankariman`, plain: `A Noble Word`, translit: `Qawlan Karīman`, arabic: `قَوْلًا كَرِيمًا`, lecture: `L5`, topics: [`all`, `l5`], def: `The gentle, respectful tone of voice commanded toward elderly parents in Qur’an 17:23.` }
+];
+
+const GHURUR_PRESETS = {
+  custom: {
+    story: ``,
+    note: ``
+  },
+  masjid: {
+    story: `I stopped attending the masjid because the community there is full of hypocrites; I can worship Allah more sincerely at home.`,
+    note: `Lecture 5 Benchmark Example: Even if hypocrites exist at the masjid, check whether this decision spares you awkward discomfort, lifts the duty of congregation in one stroke, and ends with you feeling more sincere than everyone else.`
+  },
+  estrangement: {
+    story: `My aging parent is critical, repeats old complaints, and has never apologized—so I am going no-contact to protect my peace and mental health.`,
+    note: `Lecture 5 Analysis: Real parental wounds deserve honest naming in muḥāsabah, and extreme safety threats require scholarly counsel. Yet Qur’an 17:23–24 sets no apology condition for iḥsān; watch if “protecting my peace” removes discomfort, lifts an ongoing duty, and elevates you as “the healed one.”`
+  },
+  healing: {
+    story: `I am not angry—I will reconnect with my elderly parents once I have finished healing and feel emotionally ready.`,
+    note: `Lecture 5 Analysis: Healing is a lifelong project. Setting a condition controlled by your own nafs guarantees the window closes while your parents age.`
+  },
+  permissive: {
+    story: `I never say “no” to my crying child and negotiate every boundary so they feel validated and never frustrated.`,
+    note: `Lecture 5 Analysis: Permissive avoidance fails Test 1—it spares the parent the intense discomfort of holding a firm, loving limit against tears, producing entitlement.`
+  },
+  manager: {
+    story: `I track every hour of my child’s grades, ḥifẓ, and extracurriculars because I am investing in their future.`,
+    note: `Lecture 5 Analysis: Managing output can spare the parent the discomfort of simply being present on the floor with a non-producing child—teaching the child to measure worth on a scoreboard (hidden kibr).`
+  }
+};
+
+let appState = {
+  activeFilter: `all`,
+  posterMode: false,
+  selectedNode: `anatomy`,
+  expandedLectures: [],
+  ghururPreset: `custom`,
+  ghururStory: ``,
+  ghururChecks: { t1: false, t2: false, t3: false, g1: false, g2: false },
+  weeklyChecks: { w1: false, w2: false, w3: false, w4: false, w5: false }
+};
+
+let activeTermId = null;
+let lastPopoverTrigger = null;
+
+function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    window.notebookAppApi.setAppState(appState).catch(function() {});
+  }
+}
+
+function buildTermMap() {
+  const map = {};
+  for (let i = 0; i < LEXICON_TERMS.length; i++) {
+    map[LEXICON_TERMS[i].id] = LEXICON_TERMS[i];
+  }
+  return map;
+}
+const TERM_MAP = buildTermMap();
+
+function renderLexicon() {
+  const grid = document.getElementById(`lexicon-grid`);
+  const emptyBox = document.getElementById(`lexicon-empty`);
+  const searchEl = document.getElementById(`lexicon-search`);
+  if (!grid || !emptyBox) return;
+
+  const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+  const activeFilter = appState.activeFilter || `all`;
+  let html = ``;
+  let visibleCount = 0;
+
+  for (let i = 0; i < LEXICON_TERMS.length; i++) {
+    const t = LEXICON_TERMS[i];
+    const matchesTopic = activeFilter === `all` || t.topics.indexOf(activeFilter) !== -1;
+    const matchesSearch = !query ||
+      t.plain.toLowerCase().indexOf(query) !== -1 ||
+      t.translit.toLowerCase().indexOf(query) !== -1 ||
+      t.def.toLowerCase().indexOf(query) !== -1 ||
+      t.arabic.indexOf(query) !== -1;
+
+    const show = matchesTopic && matchesSearch;
+    if (show) visibleCount++;
+
+    html += `<article class="lex-card" id="lex-${t.id}"${show ? `` : ` hidden`}>
+      <div class="lex-top">
+        <span class="lex-english">${t.plain}</span>
+        <span class="badge-emerald">${t.lecture}</span>
+      </div>
+      <div class="lex-top">
+        <span class="lex-translit">${t.translit}</span>
+        <span class="arabic-script" lang="ar" dir="rtl">${t.arabic}</span>
+      </div>
+      <p class="lex-def">${t.def}</p>
+    </article>`;
+  }
+
+  grid.innerHTML = html;
+  emptyBox.hidden = visibleCount > 0;
+}
+
+function filterLexicon() {
+  renderLexicon();
+}
+
+function clearLexiconSearch() {
+  const searchEl = document.getElementById(`lexicon-search`);
+  if (searchEl) searchEl.value = ``;
+  renderLexicon();
+}
+
+function resetAllFiltersAndSearch() {
+  clearLexiconSearch();
+  setTopicFilter(`all`);
+}
+
+function selectConceptNode(nodeId) {
+  const node = CONCEPT_NODES[nodeId];
+  if (!node) return;
+  appState.selectedNode = nodeId;
+
+  const allButtons = document.querySelectorAll(`.map-node-btn`);
+  for (let i = 0; i < allButtons.length; i++) {
+    const btn = allButtons[i];
+    const id = btn.getAttribute(`data-node`);
+    btn.classList.toggle(`is-selected`, id === nodeId);
+    btn.classList.toggle(`is-connected`, node.connections.indexOf(id) !== -1);
+  }
+
+  const lBadge = document.getElementById(`detail-lecture-badge`);
+  const aBadge = document.getElementById(`detail-arabic-badge`);
+  const titleEl = document.getElementById(`detail-title`);
+  const sumEl = document.getElementById(`detail-summary`);
+  const insEl = document.getElementById(`detail-insight`);
+  const connEl = document.getElementById(`detail-connections`);
+
+  if (lBadge) lBadge.textContent = node.lectureBadge;
+  if (aBadge) aBadge.textContent = node.arabicBadge;
+  if (titleEl) titleEl.textContent = node.title;
+  if (sumEl) sumEl.textContent = node.summary;
+  if (insEl) insEl.textContent = node.insight;
+
+  if (connEl) {
+    let connHtml = ``;
+    for (let i = 0; i < node.connections.length; i++) {
+      const targetId = node.connections[i];
+      const target = CONCEPT_NODES[targetId];
+      if (target) {
+        connHtml += `<button type="button" class="conn-pill" onclick="selectConceptNode('${targetId}')">${target.title} →</button>`;
+      }
+    }
+    connEl.innerHTML = connHtml;
+  }
+
+  persistState();
+  drawConceptMapConnections();
+}
+
+function drawConceptMapConnections() {
+  const svg = document.getElementById(`concept-map-svg`);
+  const grid = document.getElementById(`concept-map-grid`);
+  if (!svg || !grid) return;
+
+  const gridRect = grid.getBoundingClientRect();
+  if (!gridRect.width || !gridRect.height) return;
+
+  svg.setAttribute(`viewBox`, `0 0 ${gridRect.width} ${gridRect.height}`);
+  const activeId = appState.selectedNode;
+  const activeNode = CONCEPT_NODES[activeId];
+  const activeTargets = activeNode ? activeNode.connections : [];
+
+  const centers = {};
+  const btns = grid.querySelectorAll(`.map-node-btn`);
+  for (let i = 0; i < btns.length; i++) {
+    const id = btns[i].getAttribute(`data-node`);
+    const r = btns[i].getBoundingClientRect();
+    centers[id] = {
+      x: (r.left - gridRect.left) + r.width / 2,
+      y: (r.top - gridRect.top) + r.height / 2
+    };
+  }
+
+  let paths = ``;
+  const seenPairs = {};
+
+  for (const sourceId in CONCEPT_NODES) {
+    const src = CONCEPT_NODES[sourceId];
+    const p1 = centers[sourceId];
+    if (!src || !p1) continue;
+    for (let j = 0; j < src.connections.length; j++) {
+      const targetId = src.connections[j];
+      const pairKey = sourceId < targetId ? `${sourceId}__${targetId}` : `${targetId}__${sourceId}`;
+      if (seenPairs[pairKey]) continue;
+      seenPairs[pairKey] = true;
+
+      const p2 = centers[targetId];
+      if (!p2) continue;
+
+      const isActiveEdge = (sourceId === activeId && activeTargets.indexOf(targetId) !== -1) ||
+                           (targetId === activeId && activeTargets.indexOf(sourceId) !== -1);
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2 - 14;
+      const d = `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      const stroke = isActiveEdge ? `var(--tertiary)` : `var(--outline-variant)`;
+      const width = isActiveEdge ? `2.5` : `1.25`;
+      const dash = isActiveEdge ? `` : `stroke-dasharray="4 4"`;
+      const opacity = isActiveEdge ? `0.85` : `0.65`;
+      paths += `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-opacity="${opacity}" ${dash} />`;
+    }
+  }
+
+  svg.innerHTML = paths;
+}
+
+function applyNodeFilter() {
+  const node = CONCEPT_NODES[appState.selectedNode];
+  if (!node) return;
+  setTopicFilter(node.filterTopic);
+  const lecturesEl = document.getElementById(node.jumpId) || document.getElementById(`lectures`);
+  if (lecturesEl) {
+    lecturesEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+
+function jumpToNodeSection() {
+  const node = CONCEPT_NODES[appState.selectedNode];
+  if (!node) return;
+  const target = document.getElementById(node.jumpId);
+  if (target) {
+    if (target.classList.contains(`lecture-card`)) {
+      const num = parseInt(target.getAttribute(`data-lecture`), 10);
+      if (num && appState.expandedLectures.indexOf(num) === -1) {
+        toggleLecture(num, true);
+      }
+    }
+    target.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+
+function setTopicFilter(topic) {
+  appState.activeFilter = topic;
+
+  const filterButtons = document.querySelectorAll(`.filter-btn`);
+  for (let i = 0; i < filterButtons.length; i++) {
+    const btn = filterButtons[i];
+    const isMatch = btn.getAttribute(`data-filter`) === topic;
+    btn.setAttribute(`aria-pressed`, isMatch ? `true` : `false`);
+  }
+
+  const banner = document.getElementById(`active-filter-banner`);
+  const bannerText = document.getElementById(`active-filter-text`);
+  if (banner && bannerText) {
+    banner.hidden = topic === `all`;
+    bannerText.textContent = `Active Filter: ${TOPIC_LABELS[topic] || topic} — non-matching sections are hidden.`;
+  }
+
+  // Hide non-matching lectures and auto-expand matching ones when filtered
+  const lectureCards = document.querySelectorAll(`.lecture-card`);
+  let visibleLectures = 0;
+  for (let i = 0; i < lectureCards.length; i++) {
+    const card = lectureCards[i];
+    const topics = (card.getAttribute(`data-topics`) || ``).split(` `);
+    const matches = topic === `all` || topics.indexOf(topic) !== -1;
+    card.hidden = !matches;
+    if (matches) {
+      visibleLectures++;
+      if (topic !== `all`) {
+        const lNum = parseInt(card.getAttribute(`data-lecture`), 10);
+        if (lNum) setSingleLectureOpen(lNum, true);
+      }
+    }
+  }
+
+  const lectureStatus = document.getElementById(`lecture-count-status`);
+  if (lectureStatus) {
+    lectureStatus.textContent = topic === `all`
+      ? `Showing all 5 lectures`
+      : `Showing ${visibleLectures} matching lecture${visibleLectures === 1 ? `` : `s`} for ${TOPIC_LABELS[topic] || topic}`;
+  }
+
+  // Hide non-matching Anatomy, Diagnostic tables, and Audit sections
+  const scopedBlocks = document.querySelectorAll(`[data-topics]:not(.lecture-card), [data-section-topics]`);
+  for (let i = 0; i < scopedBlocks.length; i++) {
+    const el = scopedBlocks[i];
+    const attr = el.getAttribute(`data-topics`) || el.getAttribute(`data-section-topics`) || `all`;
+    const list = attr.split(` `);
+    el.hidden = topic !== `all` && list.indexOf(topic) === -1;
+  }
+
+  renderLexicon();
+  persistState();
+}
+
+function setSingleLectureOpen(num, open) {
+  const body = document.getElementById(`lecture-body-${num}`);
+  const btn = document.getElementById(`toggle-btn-${num}`);
+  if (!body || !btn) return;
+  body.hidden = !open;
+  btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+  btn.textContent = open ? `Collapse Lecture Notes` : `Open Lecture Notes`;
+
+  const idx = appState.expandedLectures.indexOf(num);
+  if (open && idx === -1) {
+    appState.expandedLectures.push(num);
+  } else if (!open && idx !== -1) {
+    appState.expandedLectures.splice(idx, 1);
+  }
+}
+
+function toggleLecture(num, forceState) {
+  const body = document.getElementById(`lecture-body-${num}`);
+  if (!body) return;
+  const shouldOpen = typeof forceState === `boolean` ? forceState : body.hidden;
+  setSingleLectureOpen(num, shouldOpen);
+  persistState();
+}
+
+function setAllLecturesExpanded(expand) {
+  for (let i = 1; i <= 5; i++) {
+    setSingleLectureOpen(i, expand);
+  }
+  persistState();
+}
+
+function togglePosterView() {
+  appState.posterMode = !appState.posterMode;
+  document.body.classList.toggle(`is-poster-view`, appState.posterMode);
+  const btn = document.getElementById(`poster-toggle-btn`);
+  if (btn) {
+    btn.setAttribute(`aria-pressed`, appState.posterMode ? `true` : `false`);
+    btn.classList.toggle(`is-active`, appState.posterMode);
+    btn.textContent = appState.posterMode ? `Exit Poster View` : `Print / Poster View`;
+  }
+  if (appState.posterMode) {
+    setAllLecturesExpanded(true);
+  }
+  persistState();
+}
+
+function triggerPrint() {
+  window.print();
+}
+
+/* Ghurur 3-Test Self-Audit */
+function applyGhururPreset(presetKey) {
+  appState.ghururPreset = presetKey;
+  const data = GHURUR_PRESETS[presetKey] || GHURUR_PRESETS.custom;
+  const input = document.getElementById(`ghurur-story-input`);
+  const noteBox = document.getElementById(`audit-preset-note`);
+  const noteText = document.getElementById(`audit-preset-note-text`);
+
+  if (input) {
+    input.value = data.story;
+    appState.ghururStory = data.story;
+  }
+  if (noteBox && noteText) {
+    if (data.note) {
+      noteBox.hidden = false;
+      noteText.textContent = data.note;
+    } else {
+      noteBox.hidden = true;
+      noteText.textContent = ``;
+    }
+  }
+  persistState();
+}
+
+function updateGhururStory(val) {
+  appState.ghururStory = val;
+  persistState();
+}
+
+function updateGhururAudit() {
+  const t1 = document.getElementById(`audit-t1`);
+  const t2 = document.getElementById(`audit-t2`);
+  const t3 = document.getElementById(`audit-t3`);
+  const g1 = document.getElementById(`audit-g1`);
+  const g2 = document.getElementById(`audit-g2`);
+
+  appState.ghururChecks = {
+    t1: !!(t1 && t1.checked),
+    t2: !!(t2 && t2.checked),
+    t3: !!(t3 && t3.checked),
+    g1: !!(g1 && g1.checked),
+    g2: !!(g2 && g2.checked)
+  };
+
+  const coreCount = (appState.ghururChecks.t1 ? 1 : 0) + (appState.ghururChecks.t2 ? 1 : 0) + (appState.ghururChecks.t3 ? 1 : 0);
+  const extraCount = (appState.ghururChecks.g1 ? 1 : 0) + (appState.ghururChecks.g2 ? 1 : 0);
+
+  const scoreDisplay = document.getElementById(`audit-score-display`);
+  const extraDisplay = document.getElementById(`audit-extra-count`);
+  const statusBox = document.getElementById(`audit-status-box`);
+
+  if (scoreDisplay) scoreDisplay.textContent = `${coreCount} / 3`;
+  if (extraDisplay) extraDisplay.textContent = `${extraCount} / 2 Al-Ghazālī warning signs checked`;
+
+  if (statusBox) {
+    statusBox.classList.remove(`status-clear`, `status-caution`, `status-alert`);
+    if (coreCount === 0 && extraCount === 0) {
+      statusBox.classList.add(`status-clear`);
+      statusBox.innerHTML = `<strong>Blank Slate — Ready for Audit</strong><p class="status-detail-copy">Check any tests above that accurately describe your inner narrative. Note: If genuine abuse or danger to life, body, mind, wealth, or faith is present, seek trustworthy scholarly and clinical counsel rather than using this audit to remain in harm.</p>`;
+    } else if (coreCount === 3) {
+      statusBox.classList.add(`status-alert`);
+      statusBox.innerHTML = `<strong>Strong Ghurūr (Self-Delusion) Signature — 3 of 3 Tests Triggered</strong><p class="status-detail-copy">Your narrative spares discomfort, lifts an ongoing duty, and leaves you in the superior position—no matter how spiritual or therapeutic the vocabulary sounds. Pause before acting and consult a truth-telling companion (<em>ṣuḥbah</em>) or qualified scholar.</p>`;
+    } else if (coreCount >= 1 || extraCount >= 1) {
+      statusBox.classList.add(`status-caution`);
+      statusBox.innerHTML = `<strong>Partial Ghurūr Pattern — Examine Closer</strong><p class="status-detail-copy">${coreCount} core test${coreCount === 1 ? `` : `s`} and ${extraCount} Ghazālī warning sign${extraCount === 1 ? `` : `s`} flagged. Ask honestly in nightly <em>muḥāsabah</em> whether your <em>nafs</em> is dressing self-protection as virtue.</p>`;
+    }
+  }
+
+  persistState();
+}
+
+function resetGhururAudit() {
+  const ids = [`audit-t1`, `audit-t2`, `audit-t3`, `audit-g1`, `audit-g2`];
+  for (let i = 0; i < ids.length; i++) {
+    const el = document.getElementById(ids[i]);
+    if (el) el.checked = false;
+  }
+  const select = document.getElementById(`ghurur-preset-select`);
+  if (select) select.value = `custom`;
+  applyGhururPreset(`custom`);
+  updateGhururAudit();
+}
+
+function toggleWeeklyCheck(key, checked) {
+  appState.weeklyChecks[key] = !!checked;
+  persistState();
+}
+
+/* Inline Term Popover (Hover, Focus, and Tap) */
+function openTermPopover(btn, termId) {
+  const term = TERM_MAP[termId];
+  const popover = document.getElementById(`term-popover`);
+  if (!term || !popover || !btn) return;
+
+  if (lastPopoverTrigger && lastPopoverTrigger !== btn) {
+    lastPopoverTrigger.setAttribute(`aria-expanded`, `false`);
+  }
+  activeTermId = termId;
+  lastPopoverTrigger = btn;
+  btn.setAttribute(`aria-expanded`, `true`);
+
+  const plainEl = document.getElementById(`popover-plain`);
+  const titleEl = document.getElementById(`popover-title`);
+  const bodyEl = document.getElementById(`popover-body`);
+  const lecEl = document.getElementById(`popover-lecture`);
+
+  if (plainEl) plainEl.textContent = term.plain;
+  if (titleEl) titleEl.innerHTML = `${term.translit} <span class="arabic-script" lang="ar" dir="rtl">${term.arabic}</span>`;
+  if (bodyEl) bodyEl.textContent = term.def;
+  if (lecEl) lecEl.textContent = term.lecture;
+
+  popover.hidden = false;
+
+  const rect = btn.getBoundingClientRect();
+  const popRect = popover.getBoundingClientRect();
+  const pad = 12;
+  let left = rect.left + (rect.width / 2) - (popRect.width / 2);
+  left = Math.max(pad, Math.min(left, window.innerWidth - popRect.width - pad));
+
+  let top = rect.bottom + 8;
+  if (top + popRect.height > window.innerHeight - pad) {
+    top = Math.max(pad, rect.top - popRect.height - 8);
+  }
+  popover.style.left = `${Math.round(left)}px`;
+  popover.style.top = `${Math.round(top)}px`;
+}
+
+function closeTermPopover() {
+  const popover = document.getElementById(`term-popover`);
+  if (popover) popover.hidden = true;
+  if (lastPopoverTrigger) {
+    lastPopoverTrigger.setAttribute(`aria-expanded`, `false`);
+  }
+  activeTermId = null;
+}
+
+function jumpToTermInLexicon() {
+  const termId = activeTermId;
+  closeTermPopover();
+  if (!termId) return;
+  if (appState.activeFilter !== `all`) {
+    setTopicFilter(`all`);
+  }
+  clearLexiconSearch();
+  const cards = document.querySelectorAll(`.lex-card.is-highlighted`);
+  for (let i = 0; i < cards.length; i++) cards[i].classList.remove(`is-highlighted`);
+
+  const target = document.getElementById(`lex-${termId}`);
+  if (target) {
+    target.classList.add(`is-highlighted`);
+    target.scrollIntoView({ behavior: `smooth`, block: `center` });
+  }
+}
+
+function bindTermChips() {
+  const chips = document.querySelectorAll(`.term-chip`);
+  for (let i = 0; i < chips.length; i++) {
+    const chip = chips[i];
+    chip.setAttribute(`aria-expanded`, `false`);
+    chip.addEventListener(`click`, function(e) {
+      e.stopPropagation();
+      const tid = chip.getAttribute(`data-term`);
+      if (activeTermId === tid && lastPopoverTrigger === chip) {
+        closeTermPopover();
+      } else {
+        openTermPopover(chip, tid);
+      }
+    });
+    chip.addEventListener(`mouseenter`, function() {
+      const tid = chip.getAttribute(`data-term`);
+      openTermPopover(chip, tid);
+    });
+  }
+
+  document.addEventListener(`click`, function(e) {
+    const popover = document.getElementById(`term-popover`);
+    if (!popover || popover.hidden) return;
+    if (!popover.contains(e.target) && !e.target.classList.contains(`term-chip`)) {
+      closeTermPopover();
+    }
+  });
+
+  document.addEventListener(`keydown`, function(e) {
+    if (e.key === `Escape`) closeTermPopover();
+  });
+}
+
+function restoreFromState(saved) {
+  if (!saved || typeof saved !== `object`) return;
+
+  if (typeof saved.selectedNode === `string` && CONCEPT_NODES[saved.selectedNode]) {
+    appState.selectedNode = saved.selectedNode;
+  }
+  if (typeof saved.posterMode === `boolean`) {
+    appState.posterMode = saved.posterMode;
+    document.body.classList.toggle(`is-poster-view`, appState.posterMode);
+    const btn = document.getElementById(`poster-toggle-btn`);
+    if (btn) {
+      btn.setAttribute(`aria-pressed`, appState.posterMode ? `true` : `false`);
+      btn.classList.toggle(`is-active`, appState.posterMode);
+      btn.textContent = appState.posterMode ? `Exit Poster View` : `Print / Poster View`;
+    }
+  }
+  if (Array.isArray(saved.expandedLectures)) {
+    appState.expandedLectures = [];
+    for (let i = 1; i <= 5; i++) {
+      const isOpen = saved.expandedLectures.indexOf(i) !== -1;
+      setSingleLectureOpen(i, isOpen);
+    }
+  }
+  if (typeof saved.activeFilter === `string` && TOPIC_LABELS[saved.activeFilter]) {
+    setTopicFilter(saved.activeFilter);
+  }
+  if (typeof saved.ghururPreset === `string`) {
+    const sel = document.getElementById(`ghurur-preset-select`);
+    if (sel) sel.value = saved.ghururPreset;
+    appState.ghururPreset = saved.ghururPreset;
+    const data = GHURUR_PRESETS[saved.ghururPreset];
+    const noteBox = document.getElementById(`audit-preset-note`);
+    const noteText = document.getElementById(`audit-preset-note-text`);
+    if (data && data.note && noteBox && noteText) {
+      noteBox.hidden = false;
+      noteText.textContent = data.note;
+    }
+  }
+  if (typeof saved.ghururStory === `string`) {
+    appState.ghururStory = saved.ghururStory;
+    const inp = document.getElementById(`ghurur-story-input`);
+    if (inp) inp.value = saved.ghururStory;
+  }
+  if (saved.ghururChecks && typeof saved.ghururChecks === `object`) {
+    const map = { t1: `audit-t1`, t2: `audit-t2`, t3: `audit-t3`, g1: `audit-g1`, g2: `audit-g2` };
+    for (const key in map) {
+      const el = document.getElementById(map[key]);
+      if (el) el.checked = !!saved.ghururChecks[key];
+    }
+    updateGhururAudit();
+  }
+  if (saved.weeklyChecks && typeof saved.weeklyChecks === `object`) {
+    const wMap = { w1: `weekly-w1`, w2: `weekly-w2`, w3: `weekly-w3`, w4: `weekly-w4`, w5: `weekly-w5` };
+    for (const key in wMap) {
+      const el = document.getElementById(wMap[key]);
+      if (el) el.checked = !!saved.weeklyChecks[key];
+      appState.weeklyChecks[key] = !!saved.weeklyChecks[key];
+    }
+  }
+}
+
+async function initApp() {
+  renderLexicon();
+  selectConceptNode(`anatomy`);
+  bindTermChips();
+
+  // Ensure all interactive checkboxes begin blank on fresh load
+  const initialBoxes = [`audit-t1`, `audit-t2`, `audit-t3`, `audit-g1`, `audit-g2`, `weekly-w1`, `weekly-w2`, `weekly-w3`, `weekly-w4`, `weekly-w5`];
+  for (let i = 0; i < initialBoxes.length; i++) {
+    const box = document.getElementById(initialBoxes[i]);
+    if (box) box.checked = false;
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved) {
+        restoreFromState(saved);
+      }
+    } catch (err) {}
+  }
+
+  selectConceptNode(appState.selectedNode);
+  window.addEventListener(`resize`, drawConceptMapConnections);
+  requestAnimationFrame(drawConceptMapConnections);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
