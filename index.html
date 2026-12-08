@@ -1588,8 +1588,8 @@ body.is-poster-view .print-only-btn { display: inline-flex; }
         <div class="lecture-summary-band">
           <div class="lecture-meta-row">
             <span class="badge-emerald">Lecture 01 · June 13, 2026</span>
-            <button type="button" class="btn-pill" id="toggle-btn-1" aria-expanded="false" aria-controls="lecture-body-1" onclick="toggleLecture(1)">
-              Open Lecture Notes
+            <button type="button" class="btn-pill" id="toggle-btn-1" aria-expanded="true" aria-controls="lecture-body-1" onclick="toggleLecture(1)">
+              Collapse Lecture Notes
             </button>
           </div>
           <div class="lecture-title-row">
@@ -1605,7 +1605,7 @@ body.is-poster-view .print-only-btn { display: inline-flex; }
           </div>
         </div>
 
-        <div class="lecture-body" id="lecture-body-1" hidden>
+        <div class="lecture-body" id="lecture-body-1">
           <div class="two-col-prose">
             <div class="study-box">
               <h4>How the Three States Feel from Inside</h4>
@@ -1644,8 +1644,8 @@ body.is-poster-view .print-only-btn { display: inline-flex; }
         <div class="lecture-summary-band">
           <div class="lecture-meta-row">
             <span class="badge-emerald">Lecture 02 · July 25, 2026</span>
-            <button type="button" class="btn-pill" id="toggle-btn-2" aria-expanded="false" aria-controls="lecture-body-2" onclick="toggleLecture(2)">
-              Open Lecture Notes
+            <button type="button" class="btn-pill" id="toggle-btn-2" aria-expanded="true" aria-controls="lecture-body-2" onclick="toggleLecture(2)">
+              Collapse Lecture Notes
             </button>
           </div>
           <div class="lecture-title-row">
@@ -1661,7 +1661,7 @@ body.is-poster-view .print-only-btn { display: inline-flex; }
           </div>
         </div>
 
-        <div class="lecture-body" id="lecture-body-2" hidden>
+        <div class="lecture-body" id="lecture-body-2">
           <div class="two-col-prose">
             <div class="study-box">
               <h4>Narcissism vs. Kibr &amp; The Two Costumes</h4>
@@ -1700,8 +1700,8 @@ body.is-poster-view .print-only-btn { display: inline-flex; }
         <div class="lecture-summary-band">
           <div class="lecture-meta-row">
             <span class="badge-emerald">Lecture 03 · September 12, 2026</span>
-            <button type="button" class="btn-pill" id="toggle-btn-3" aria-expanded="false" aria-controls="lecture-body-3" onclick="toggleLecture(3)">
-              Open Lecture Notes
+            <button type="button" class="btn-pill" id="toggle-btn-3" aria-expanded="true" aria-controls="lecture-body-3" onclick="toggleLecture(3)">
+              Collapse Lecture Notes
             </button>
           </div>
           <div class="lecture-title-row">
@@ -1717,7 +1717,7 @@ body.is-poster-view .print-only-btn { display: inline-flex; }
           </div>
         </div>
 
-        <div class="lecture-body" id="lecture-body-3" hidden>
+        <div class="lecture-body" id="lecture-body-3">
           <div class="two-col-prose">
             <div class="study-box">
               <h4>Quranic Purpose vs. Modern Structural Overload</h4>
@@ -1760,8 +1760,8 @@ body.is-poster-view .print-only-btn { display: inline-flex; }
         <div class="lecture-summary-band">
           <div class="lecture-meta-row">
             <span class="badge-emerald">Lecture 04 · October 17, 2026</span>
-            <button type="button" class="btn-pill" id="toggle-btn-4" aria-expanded="false" aria-controls="lecture-body-4" onclick="toggleLecture(4)">
-              Open Lecture Notes
+            <button type="button" class="btn-pill" id="toggle-btn-4" aria-expanded="true" aria-controls="lecture-body-4" onclick="toggleLecture(4)">
+              Collapse Lecture Notes
             </button>
           </div>
           <div class="lecture-title-row">
@@ -1777,7 +1777,7 @@ body.is-poster-view .print-only-btn { display: inline-flex; }
           </div>
         </div>
 
-        <div class="lecture-body" id="lecture-body-4" hidden>
+        <div class="lecture-body" id="lecture-body-4">
           <div class="two-col-prose">
             <div class="study-box">
               <h4>Neuroscience, Hope &amp; Dismantling “Decompression”</h4>
@@ -1816,8 +1816,8 @@ body.is-poster-view .print-only-btn { display: inline-flex; }
         <div class="lecture-summary-band">
           <div class="lecture-meta-row">
             <span class="badge-emerald">Lecture 05 · November 14, 2026</span>
-            <button type="button" class="btn-pill" id="toggle-btn-5" aria-expanded="false" aria-controls="lecture-body-5" onclick="toggleLecture(5)">
-              Open Lecture Notes
+            <button type="button" class="btn-pill" id="toggle-btn-5" aria-expanded="true" aria-controls="lecture-body-5" onclick="toggleLecture(5)">
+              Collapse Lecture Notes
             </button>
           </div>
           <div class="lecture-title-row">
@@ -1833,7 +1833,7 @@ body.is-poster-view .print-only-btn { display: inline-flex; }
           </div>
         </div>
 
-        <div class="lecture-body" id="lecture-body-5" hidden>
+        <div class="lecture-body" id="lecture-body-5">
           <div class="two-col-prose">
             <div class="study-box">
               <h4>Parenting as Protecting Fiṭrah (Prophetic Model)</h4>
@@ -2468,7 +2468,7 @@ let appState = {
   activeFilter: `all`,
   posterMode: false,
   selectedNode: `anatomy`,
-  expandedLectures: [],
+  expandedLectures: [1, 2, 3, 4, 5],
   ghururPreset: `custom`,
   ghururStory: ``,
   ghururChecks: { t1: false, t2: false, t3: false, g1: false, g2: false },
